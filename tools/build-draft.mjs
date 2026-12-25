@@ -1,4 +1,4 @@
-// Сборка черновика главной evakuator32-br.ru для GitHub Pages.
+﻿// Сборка черновика главной evakuator32-br.ru для GitHub Pages.
 // Скачивает текущую боевую главную и её ассеты, переписывает корневые пути
 // под подкаталог GitHub Pages (/evakuator32-br-hero-draft), добавляет
 // мобильный CSS-оверлей hero-mobile.css и отключает на черновике Метрику,
@@ -184,7 +184,7 @@ function patchHtml(html) {
   if (!out.includes('</head>')) throw new Error('</head> not found');
   out = out.replace(
     '</head>',
-    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=1">\n</head>`,
+    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=2">\n</head>`,
   );
 
   out = out.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Draft preview of evakuator32-br.ru homepage: mobile hero override only. noindex; Metrika and lead sending disabled. -->');
@@ -258,7 +258,7 @@ async function main() {
     base: BASE,
     noindex: html.includes('<meta name="robots" content="noindex, nofollow">'),
     metrikaCallDisabled: html.includes('/* draft: Metrika disabled */'),
-    hasCssLink: html.includes(`${BASE}/_astro/hero-mobile.css?v=1`),
+    hasCssLink: html.includes(`${BASE}/_astro/hero-mobile.css?v=2`),
     formGuard: html.includes('черновик — отправка отключена'),
     cssAsset: fs.existsSync(path.join(ROOT, '_astro', 'hero-mobile.css')),
   }));
