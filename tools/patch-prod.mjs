@@ -21,6 +21,7 @@ const CSS_FILES = [
   'guarantees.css',
   'how.css',
   'reviews.css',
+  'cta.css',
 ];
 
 function findMatchingDivEnd(html, startIdx) {
@@ -174,7 +175,7 @@ fs.writeFileSync(outFile, output);
 const checks = {
   inputBytes: Buffer.byteLength(input),
   outputBytes: Buffer.byteLength(output),
-  linksAdded: (output.match(/\/_astro\/(hero-mobile|prices|geo|guarantees|how|reviews)\.css\?v=1/g) || []).length,
+  linksAdded: (output.match(/\/_astro\/(hero-mobile|prices|geo|guarantees|how|reviews|cta)\.css\?v=1/g) || []).length,
   metrikaCalls: (output.match(/loadYm\(\);/g) || []).length,
   noindexAbsent: !/<meta name="robots" content="noindex/.test(output),
   robotsMeta: /<meta name="robots" content="[^"]*">/.exec(output)?.[0] || null,
@@ -193,6 +194,6 @@ const checks = {
 };
 console.log('[patch-prod] wrote', outFile);
 console.log('[patch-prod] checks:', JSON.stringify(checks));
-const bad = Object.entries(checks).filter(([k, v]) => ['linksAdded', 'geoCards'].includes(k) ? v !== (k === 'linksAdded' ? 6 : 2) : v === false).map(([k]) => k);
+const bad = Object.entries(checks).filter(([k, v]) => ['linksAdded', 'geoCards'].includes(k) ? v !== (k === 'linksAdded' ? 7 : 2) : v === false).map(([k]) => k);
 if (bad.length) { console.error('[patch-prod] FAILED checks:', bad.join(', ')); process.exit(1); }
 console.log('[patch-prod] OK');

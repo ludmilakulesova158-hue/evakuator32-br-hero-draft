@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Главная: кнопки .btn--outline в стиле «Все цены и допуслуги».
+   Меняем только высоту, шрифт и рамку (2 px, тёмная #14171a).
+   Ширина и горизонтальные отступы остаются прежними; на мобильных кнопки
+   не растягиваются на всю ширину. Остальные кнопки не затрагиваются.
+   ========================================================================== */
+
+/* «Все услуги и цены» (×2 места на главной) и «Показать ещё фото» */
+.btn.btn--outline.btn--lg {
+  min-height: 52px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border: 2px solid var(--graphite-900);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.btn.btn--outline.btn--lg:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* «Извлечение из кювета» и «Эвакуация с парковки и заборов» в блоке
+   «Выполним эвакуацию любой сложности» */
+.complex__ctas .btn--outline {
+  align-self: center;
+  min-height: 52px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border: 2px solid var(--graphite-900);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.complex__ctas .btn--outline:hover {
+  border-color: var(--red);
+  color: var(--red);
+}

@@ -83,6 +83,8 @@ const checks = {
   reviews_css_link: (() => { const h = html.indexOf(`${BASE}/_astro/how.css`); const r = html.search(new RegExp(`${BASE}/_astro/reviews\\.css\\?v=\\d+`)); return r > h && r < html.indexOf('</head>'); })(),
   reviews_ctrls_right: (() => { const c = fs.readFileSync(path.join(ROOT, '_astro/reviews.css'), 'utf8'); return c.includes('.reviews__top .reviews__ctrls') && c.includes('margin-left: auto'); })(),
   reviews_block_kept: html.includes('<section class="section section--soft section--left" id="otzyvy">') && (html.match(/class="review"/g) || []).length === 5,
+  cta_css_link: (() => { const r = html.indexOf(`${BASE}/_astro/reviews.css`); const c = html.search(new RegExp(`${BASE}/_astro/cta\\.css\\?v=\\d+`)); return c > r && c < html.indexOf('</head>'); })(),
+  cta_css_rules: (() => { const c = fs.readFileSync(path.join(ROOT, '_astro/cta.css'), 'utf8'); return c.includes('.btn.btn--outline.btn--lg') && c.includes('.complex__ctas .btn--outline') && c.includes('border: 2px solid var(--graphite-900)') && c.includes('font-size: 16px') && !c.includes('width: 100%'); })(),
   geo_lists: html.includes('<ul class="geo-list">') && html.includes('<ul class="geo-list geo-list--cities">'),
   geo_links_16: (() => { const i = html.indexOf('class="section section--left geo"'); const s = html.slice(i, html.indexOf('</section>', i)); return i > 0 && (s.match(/<li><a href="https:\/\/evakuator32-br\.ru\/evakuator\//g) || []).length === 16; })(),
   geo_inline_removed: !html.includes('text-decoration:none;font-weight:600') && !html.includes('columns:2'),

@@ -296,7 +296,7 @@ function patchHtml(html) {
   if (!out.includes('</head>')) throw new Error('</head> not found');
   out = out.replace(
     '</head>',
-    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=4">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/geo.css?v=2">\n  <link rel="stylesheet" href="${BASE}/_astro/guarantees.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/how.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/reviews.css?v=1">\n</head>`,
+    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=4">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/geo.css?v=2">\n  <link rel="stylesheet" href="${BASE}/_astro/guarantees.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/how.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/reviews.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/cta.css?v=1">\n</head>`,
   );
 
   out = out.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Draft preview of evakuator32-br.ru homepage: mobile hero + prices + geo links overrides. noindex; Metrika and lead sending disabled. -->');
@@ -368,6 +368,10 @@ async function main() {
     path.join(ROOT, 'src-overrides', 'reviews.css'),
     path.join(ROOT, '_astro', 'reviews.css'),
   );
+  fs.copyFileSync(
+    path.join(ROOT, 'src-overrides', 'cta.css'),
+    path.join(ROOT, '_astro', 'cta.css'),
+  );
 
   fs.writeFileSync(path.join(ROOT, '.nojekyll'), '');
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
@@ -396,6 +400,7 @@ async function main() {
     hasGuaranteesCssLink: html.includes(`${BASE}/_astro/guarantees.css?v=1`),
     hasHowCssLink: html.includes(`${BASE}/_astro/how.css?v=1`),
     hasReviewsCssLink: html.includes(`${BASE}/_astro/reviews.css?v=1`),
+    hasCtaCssLink: html.includes(`${BASE}/_astro/cta.css?v=1`),
     guaranteesClass: html.includes('<section class="section section--soft section--left guarantees">'),
     howClass: html.includes('<section class="section section--left how">') && html.includes('<div class="steps">'),
     geoList: html.includes('class="geo-list geo-list--cities"') && html.includes('<section class="section section--left geo">'),
@@ -407,6 +412,7 @@ async function main() {
     guaranteesCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'guarantees.css')),
     howCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'how.css')),
     reviewsCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'reviews.css')),
+    ctaCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'cta.css')),
   }));
 }
 
