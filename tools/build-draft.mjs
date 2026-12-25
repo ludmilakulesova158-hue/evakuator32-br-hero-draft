@@ -277,7 +277,7 @@ function patchHtml(html) {
   const gTag = '<section class="section section--left">';
   const geoTag = '<section class="section section--soft section--left geo">';
   if (!gSec.startsWith(gTag) || !geoSec.startsWith(geoTag)) throw new Error('unexpected tags before swap');
-  gSec = gSec.replace(gTag, '<section class="section section--soft section--left">');
+  gSec = gSec.replace(gTag, '<section class="section section--soft section--left guarantees">');
   geoSec = geoSec.replace(geoTag, '<section class="section section--left geo">');
   out = out.slice(0, gStart) + geoSec + between + gSec + out.slice(geoEnd2);
 
@@ -285,7 +285,7 @@ function patchHtml(html) {
   if (!out.includes('</head>')) throw new Error('</head> not found');
   out = out.replace(
     '</head>',
-    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=4">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/geo.css?v=2">\n</head>`,
+    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=4">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/geo.css?v=2">\n  <link rel="stylesheet" href="${BASE}/_astro/guarantees.css?v=1">\n</head>`,
   );
 
   out = out.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Draft preview of evakuator32-br.ru homepage: mobile hero + prices + geo links overrides. noindex; Metrika and lead sending disabled. -->');
@@ -345,6 +345,10 @@ async function main() {
     path.join(ROOT, 'src-overrides', 'geo.css'),
     path.join(ROOT, '_astro', 'geo.css'),
   );
+  fs.copyFileSync(
+    path.join(ROOT, 'src-overrides', 'guarantees.css'),
+    path.join(ROOT, '_astro', 'guarantees.css'),
+  );
 
   fs.writeFileSync(path.join(ROOT, '.nojekyll'), '');
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
@@ -370,12 +374,15 @@ async function main() {
     hasCssLink: html.includes(`${BASE}/_astro/hero-mobile.css?v=4`),
     hasPricesCssLink: html.includes(`${BASE}/_astro/prices.css?v=1`),
     hasGeoCssLink: html.includes(`${BASE}/_astro/geo.css?v=2`),
+    hasGuaranteesCssLink: html.includes(`${BASE}/_astro/guarantees.css?v=1`),
+    guaranteesClass: html.includes('<section class="section section--soft section--left guarantees">'),
     geoList: html.includes('class="geo-list geo-list--cities"') && html.includes('<section class="section section--left geo">'),
     geoInlineRemoved: !html.includes('text-decoration:none;font-weight:600') && !html.includes('columns:2'),
     formGuard: html.includes('черновик — отправка отключена'),
     cssAsset: fs.existsSync(path.join(ROOT, '_astro', 'hero-mobile.css')),
     pricesCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'prices.css')),
     geoCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'geo.css')),
+    guaranteesCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'guarantees.css')),
   }));
 }
 

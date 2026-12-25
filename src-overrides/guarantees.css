@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Блок «Гарантируем качественное обслуживание и безопасность перевозки».
+   Открытые колонки-обещания без карточек: вместо 4 голубых коробок с тенью —
+   4 колонки с вертикальными разделителями, красные иконки и воздух.
+   На планшете 2×2 с линиями, на телефоне — строки «иконка слева, текст справа».
+   Тексты, H2 и иконки не меняются; подключается только на главной.
+   ========================================================================== */
+
+.guarantees .section__title {
+  margin-bottom: 28px;
+}
+
+/* ---------- Десктоп: 4 открытые колонки ---------- */
+.guarantees .grid--4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 0;
+  row-gap: 0;
+  align-items: start;
+}
+
+.guarantees .grid--4 .feature {
+  padding: 0 28px;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.guarantees .grid--4 .feature:first-child {
+  padding-left: 0;
+}
+
+.guarantees .grid--4 .feature:last-child {
+  padding-right: 0;
+}
+
+.guarantees .grid--4 .feature + .feature {
+  border-left: 1px solid var(--line);
+}
+
+.guarantees .grid--4 .feature picture {
+  display: block;
+}
+
+.guarantees .grid--4 .feature__ico {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 16px;
+  object-fit: contain;
+}
+
+.guarantees .grid--4 .feature__t {
+  margin: 0 0 6px;
+  color: var(--graphite-900);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.guarantees .grid--4 .feature__d {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* ---------- Планшет: 2×2, линии между колонками и рядами ---------- */
+@media (max-width: 960px) {
+  .guarantees .section__title {
+    margin-bottom: 24px;
+  }
+
+  .guarantees .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guarantees .grid--4 .feature {
+    padding: 20px 28px;
+    border-left: 0;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(even) {
+    padding-right: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .guarantees .grid--4 .feature:nth-child(-n + 2) {
+    padding-top: 0;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(n + 3) {
+    padding-bottom: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ---------- Телефон: строки «иконка слева — текст справа» ---------- */
+@media (max-width: 640px) {
+  .guarantees .section__title {
+    margin-bottom: 20px;
+  }
+
+  .guarantees .grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(n) {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+    padding: 16px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .guarantees .grid--4 .feature:nth-child(1) {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(4) {
+    padding-bottom: 0;
+  }
+
+  .guarantees .grid--4 .feature picture {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .guarantees .grid--4 .feature__ico {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+  }
+
+  .guarantees .grid--4 .feature__t {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 0 4px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .guarantees .grid--4 .feature__d {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+}
