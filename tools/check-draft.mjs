@@ -1,0 +1,72 @@
+// Проверка черновика: все локальные ссылки ведут внутрь подкаталога черновика
+// и файлы существуют; служебные проверки SEO/аналитики/формы.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const BASE = '/evakuator32-br-hero-draft';
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+
+const refs = new Set();
+for (const m of html.matchAll(/\bsrcset="([^"]*)"/g)) {
+  for (const part of m[1].split(',')) {
+    const t = part.trim();
+    if (t) refs.add(t.split(/\s+/)[0]);
+  }
+}
+for (const m of html.matchAll(/\b(?:href|src|poster)="([^"]*)"/g)) refs.add(m[1]);
+
+const problems = [];
+let localAssets = 0;
+for (const u of refs) {
+  if (!u || u.startsWith('#') || /^[a-z]+:/i.test(u) || u.startsWith('//')) continue;
+  if (!u.startsWith(BASE + '/') && u !== BASE && u !== BASE + '/') {
+    problems.push('NOT PREFIXED: ' + u);
+    continue;
+  }
+  const rel = u.slice(BASE.length);
+  if (rel === '' || rel === '/') continue;
+  const p = path.join(ROOT, decodeURIComponent(rel.split('#')[0].split('?')[0]));
+  if (!fs.existsSync(p)) problems.push('MISSING: ' + u);
+  else localAssets++;
+}
+
+// manifest refs
+const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
+for (const ic of manifest.icons || []) {
+  if (!String(ic.src).startsWith(BASE + '/')) problems.push('MANIFEST NOT PREFIXED: ' + ic.src);
+  else if (!fs.existsSync(path.join(ROOT, decodeURIComponent(ic.src.slice(BASE.length))))) problems.push('MANIFEST MISSING: ' + ic.src);
+}
+for (const sc of manifest.shortcuts || []) {
+  if (sc.url !== BASE + '/') problems.push('MANIFEST SHORTCUT: ' + sc.url);
+}
+
+const checks = {
+  status_index: html.includes('<title>Эвакуатор в Брянске и области — вызов круглосуточно</title>'),
+  noindex_meta: html.includes('<meta name="robots" content="noindex, nofollow">'),
+  robots_txt: fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8').includes('Disallow: /'),
+  nojekyll: fs.existsSync(path.join(ROOT, '.nojekyll')),
+  metrika_call_disabled: html.includes('/* draft: Metrika disabled */') && !/^\s*loadYm\(\);/m.test(html),
+  no_metrika_pixel: !/mc\.yandex\.ru\/watch/.test(html),
+  no_metrika_markup: !/<(?:link|img|script)[^>]*mc\.yandex\.ru/i.test(html),
+  form_guard: html.includes('черновик — отправка отключена'),
+  css_link_last: html.indexOf(`${BASE}/_astro/hero-mobile.css?v=1`) > html.indexOf('BaseLayout.') && html.indexOf(`${BASE}/_astro/hero-mobile.css?v=1`) < html.indexOf('</head>'),
+  h1_count_1: (html.match(/<h1\b/g) || []).length === 1,
+  has_scrim: html.includes('<div class="hero-scrim-m" aria-hidden="true"></div>'),
+  h1_text_same: html.includes('<h1>Вызвать эвакуатор <span class="nb">в Брянске</span> <span class="nb">и области</span></h1>'),
+  jsonld_present: html.includes('application/ld+json'),
+  canonical_prod: html.includes('<link rel="canonical" href="https://evakuator32-br.ru/">'),
+  tel_links_kept: html.includes('href="tel:+79679705350"'),
+  internal_links_to_prod: html.includes('href="https://evakuator32-br.ru/uslugi/"'),
+  root_links_scoped: html.includes(`href="${BASE}/"`),
+};
+
+console.log('[check-draft] local assets:', localAssets, '| problems:', problems.length);
+if (problems.length) console.log(problems.slice(0, 30).join('\n'));
+console.log('[check-draft] checks:', JSON.stringify(checks));
+const failed = Object.entries(checks).filter(([, v]) => !v).map(([k]) => k);
+if (problems.length || failed.length) {
+  console.error('FAILED:', failed.join(', '));
+  process.exit(1);
+}
+console.log('[check-draft] OK');
