@@ -225,14 +225,47 @@ function patchHtml(html) {
   if (!out.includes(ctaOld)) throw new Error('price CTA wrapper not found');
   out = out.replace(ctaOld, '<div class="price-cta"> <a class="btn btn--outline btn--lg" href="https://evakuator32-br.ru/ceny/">');
 
-  // 8) наши CSS — последними в head
+  // 8) блок географии: списки районов и городов — строки-ссылки (без inline-стилей)
+  const geoAnchor = out.indexOf('bryansk-bezhickij-rajon');
+  if (geoAnchor < 0) throw new Error('geo anchor not found');
+  const geoSecStart = out.lastIndexOf('<section', geoAnchor);
+  const geoOpenEnd = out.indexOf('>', geoSecStart);
+  const geoSecTag = out.slice(geoSecStart, geoOpenEnd + 1);
+  if (geoSecTag !== '<section class="section section--soft section--left">') {
+    throw new Error('unexpected geo section tag: ' + geoSecTag);
+  }
+  const geoSecEnd = out.indexOf('</section>', geoSecStart) + '</section>'.length;
+  let geo = out.slice(geoSecStart, geoSecEnd);
+  geo = geo.replace(geoSecTag, '<section class="section section--soft section--left geo">');
+
+  const ulDistricts = '<ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px">';
+  const ulCities = '<ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;columns:2">';
+  if (!geo.includes(ulDistricts) || !geo.includes(ulCities)) throw new Error('geo lists markup not found');
+  geo = geo.replace(ulDistricts, '<ul class="geo-list">').replace(ulCities, '<ul class="geo-list geo-list--cities">');
+
+  const geoLinkStyle = / style="text-decoration:none;font-weight:600"/g;
+  const geoLinks = (geo.match(geoLinkStyle) || []).length;
+  if (geoLinks !== 16) throw new Error('unexpected geo links count: ' + geoLinks);
+  geo = geo.replace(geoLinkStyle, '');
+
+  const geoCardOld = 'class="card card--white" style="padding:22px"';
+  if (geo.split(geoCardOld).length - 1 !== 2) throw new Error('unexpected geo cards count');
+  geo = geo.split(geoCardOld).join('class="card card--white geo-card"');
+
+  const geoCtaOld = '<div style="margin-top:26px"> <a class="btn btn--outline btn--lg" href="https://evakuator32-br.ru/evakuator/">';
+  if (!geo.includes(geoCtaOld)) throw new Error('geo CTA wrapper not found');
+  geo = geo.replace(geoCtaOld, '<div class="geo-cta"> <a class="btn btn--outline btn--lg" href="https://evakuator32-br.ru/evakuator/">');
+
+  out = out.slice(0, geoSecStart) + geo + out.slice(geoSecEnd);
+
+  // 9) наши CSS — последними в head
   if (!out.includes('</head>')) throw new Error('</head> not found');
   out = out.replace(
     '</head>',
-    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=4">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n</head>`,
+    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=4">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/geo.css?v=1">\n</head>`,
   );
 
-  out = out.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Draft preview of evakuator32-br.ru homepage: mobile hero + prices block overrides. noindex; Metrika and lead sending disabled. -->');
+  out = out.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Draft preview of evakuator32-br.ru homepage: mobile hero + prices + geo links overrides. noindex; Metrika and lead sending disabled. -->');
   return out;
 }
 
@@ -285,6 +318,10 @@ async function main() {
     path.join(ROOT, 'src-overrides', 'prices.css'),
     path.join(ROOT, '_astro', 'prices.css'),
   );
+  fs.copyFileSync(
+    path.join(ROOT, 'src-overrides', 'geo.css'),
+    path.join(ROOT, '_astro', 'geo.css'),
+  );
 
   fs.writeFileSync(path.join(ROOT, '.nojekyll'), '');
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
@@ -309,9 +346,13 @@ async function main() {
     metrikaCallDisabled: html.includes('/* draft: Metrika disabled */'),
     hasCssLink: html.includes(`${BASE}/_astro/hero-mobile.css?v=4`),
     hasPricesCssLink: html.includes(`${BASE}/_astro/prices.css?v=1`),
+    hasGeoCssLink: html.includes(`${BASE}/_astro/geo.css?v=1`),
+    geoList: html.includes('class="geo-list geo-list--cities"') && html.includes('<section class="section section--soft section--left geo">'),
+    geoInlineRemoved: !html.includes('text-decoration:none;font-weight:600') && !html.includes('columns:2'),
     formGuard: html.includes('черновик — отправка отключена'),
     cssAsset: fs.existsSync(path.join(ROOT, '_astro', 'hero-mobile.css')),
     pricesCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'prices.css')),
+    geoCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'geo.css')),
   }));
 }
 

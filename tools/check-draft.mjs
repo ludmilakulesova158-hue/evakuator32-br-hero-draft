@@ -68,6 +68,14 @@ const checks = {
   prices_note_merged: html.includes('только полная погрузка на платформу, без буксировки на тросе.') && html.includes('class="price-card__more"') && html.includes('Подробнее об эвакуации внедорожников →'),
   prices_promo_removed: !html.includes('padding:22px;margin-top:26px') && !html.includes('Внедорожники и кроссоверы — от 4 000 ₽'),
   prices_cta: html.includes('<div class="price-cta">'),
+  geo_css_link: (() => { const p = html.indexOf(`${BASE}/_astro/prices.css`); const g = html.search(new RegExp(`${BASE}/_astro/geo\\.css\\?v=\\d+`)); return g > p && g < html.indexOf('</head>'); })(),
+  geo_section: html.includes('<section class="section section--soft section--left geo">') && html.includes('<div class="grid grid--2">'),
+  geo_lists: html.includes('<ul class="geo-list">') && html.includes('<ul class="geo-list geo-list--cities">'),
+  geo_links_16: (() => { const i = html.indexOf('class="section section--soft section--left geo"'); const s = html.slice(i, html.indexOf('</section>', i)); return (s.match(/<li><a href="https:\/\/evakuator32-br\.ru\/evakuator\//g) || []).length === 16; })(),
+  geo_inline_removed: !html.includes('text-decoration:none;font-weight:600') && !html.includes('columns:2'),
+  geo_cards_2: (html.match(/class="card card--white geo-card"/g) || []).length === 2,
+  geo_anchor_text_kept: html.includes('>Эвакуатор в Бежицком районе Брянска</a>') && html.includes('>Эвакуатор в Жирятино</a>'),
+  geo_cta: html.includes('<div class="geo-cta">') && html.includes('href="https://evakuator32-br.ru/evakuator/"'),
 };
 
 console.log('[check-draft] local assets:', localAssets, '| problems:', problems.length);

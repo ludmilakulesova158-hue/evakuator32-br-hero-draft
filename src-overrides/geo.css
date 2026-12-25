@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Блок «Работаем по всему Брянску и области».
+   Списки районов и городов оформлены как строки-ссылки: вся строка кликабельна,
+   справа стрелка, разделители-линии, hover/focus, тач-цель не меньше 44 px.
+   Тексты и href не меняются; подключается только на главной.
+   ========================================================================== */
+
+.geo .section__title {
+  margin-bottom: 16px;
+}
+
+.geo .section__lead {
+  max-width: 660px;
+  margin: 0 0 28px;
+}
+
+.geo .geo-card {
+  padding: 22px;
+}
+
+.geo .geo-card h3 {
+  margin: 0 0 6px;
+}
+
+/* ---------- Список ссылок ---------- */
+.geo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.geo-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.geo-list a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 0;
+  border-radius: 8px;
+  color: var(--graphite-900);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 0.16s ease-out, background-color 0.16s ease-out;
+}
+
+/* Стрелка — та же SVG-стрелка, что у кнопок сайта; декоративная */
+.geo-list a::after {
+  content: "";
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--red);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M5%2012h14M13%206l6%206-6%206'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M5%2012h14M13%206l6%206-6%206'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.16s ease-out;
+}
+
+.geo-list a:hover {
+  color: var(--red);
+  background: var(--bg-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.geo-list a:hover::after {
+  transform: translateX(3px);
+}
+
+.geo-list a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  color: var(--red);
+  background: var(--bg-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.geo-list a:focus-visible::after {
+  transform: translateX(3px);
+}
+
+.geo-list a:active {
+  background: var(--bg-soft-2);
+}
+
+/* ---------- Города области: две колонки, когда карточка достаточно широкая ---------- */
+@media (min-width: 700px) {
+  .geo-list--cities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+
+  .geo-list--cities li:nth-child(2) {
+    border-top: 0;
+  }
+}
+
+/* ---------- Планшет: карточки в одну колонку, чтобы названия не ломались ---------- */
+@media (max-width: 960px) {
+  .geo .grid--2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Телефон ---------- */
+@media (max-width: 640px) {
+  .geo .section__lead {
+    margin-bottom: 22px;
+  }
+
+  .geo .geo-card {
+    padding: 18px 16px;
+  }
+}
+
+/* ---------- Кнопка «Все районы и города» — как кнопка в блоке цен ---------- */
+.geo .geo-cta {
+  margin-top: 24px;
+}
+
+.geo .geo-cta .btn {
+  min-height: 52px;
+  padding: 12px 22px;
+  border-color: var(--graphite-900);
+  font-size: 16px;
+}
+
+.geo .geo-cta .btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+@media (max-width: 640px) {
+  .geo .geo-cta {
+    margin-top: 20px;
+  }
+
+  .geo .geo-cta .btn {
+    width: 100%;
+    padding: 12px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .geo-list a,
+  .geo-list a::after {
+    transition: none;
+  }
+
+  .geo-list a:hover::after,
+  .geo-list a:focus-visible::after {
+    transform: none;
+  }
+}
