@@ -4,7 +4,7 @@
 
 - **Черновик (GitHub Pages):** https://ludmilakulesova158-hue.github.io/evakuator32-br-hero-draft/
 - **Репозиторий:** https://github.com/ludmilakulesova158-hue/evakuator32-br-hero-draft
-- **Боевой сайт не изменялся.** Ничего не заливалось на хостинг клиента.
+- **Боевой сайт обновлён 26.12.2026:** изменения перенесены на главную `https://evakuator32-br.ru/` — 6 CSS-файлов в `/_astro/` и разметка главной. Бэкап прежней главной — `backups/index-before-20261226.html` (локально, не коммитится).
 
 ## Что это
 
@@ -98,14 +98,20 @@ node tools/check-draft.mjs    # проверяет ссылки/ассеты и 
 
 Исходники правок: `src-overrides/hero-mobile.css`, `src-overrides/prices.css`, `src-overrides/geo.css`, `src-overrides/guarantees.css`, `src-overrides/how.css`, `src-overrides/reviews.css`. Сборщик кладёт их в `_astro/` и патчит разметку (шаги 6–11 в `patchHtml`).
 
-## Перенос на боевой сайт (после одобрения черновика)
+## Перенос на боевой сайт (выполнен 26.12.2026)
+
+Перенос сделан через файловый менеджер Timeweb: в `public_html/_astro/` залиты `hero-mobile.css`, `prices.css`, `geo.css`, `guarantees.css`, `how.css`, `reviews.css`; в `public_html/index.html` применены только правки разметки (классы, обёртки, порядок секций, 6 `<link>`). Защиты черновика (noindex, robots, отключение Метрики и формы, префикс путей) на боевой не переносились.
+
+Для повторного применения разметки к свежей боевой главной: `node tools/patch-prod.mjs <скачанный-index.html> <новый-index.html>` — скрипт делает те же правки без черновиковых защит и проверяет инварианты (title/canonical/H1/JSON-LD/метрика/форма).
+
+Порядок действий (справочно):
 
 1. На хостинге сохранить бэкап `index.html` и `_astro/`.
 2. Залить `hero-mobile.css`, `prices.css`, `geo.css`, `guarantees.css`, `how.css` и `reviews.css` в `/_astro/`.
 3. В боевом `index.html` перед `</head>` добавить
    `<link rel="stylesheet" href="/_astro/hero-mobile.css?v=1">`, `<link rel="stylesheet" href="/_astro/prices.css?v=1">`, `<link rel="stylesheet" href="/_astro/geo.css?v=1">`, `<link rel="stylesheet" href="/_astro/guarantees.css?v=1">`, `<link rel="stylesheet" href="/_astro/how.css?v=1">` и `<link rel="stylesheet" href="/_astro/reviews.css?v=1">`,
    а сразу после закрывающего `</div>` блока `.hero__bg` — `<div class="hero-scrim-m" aria-hidden="true"></div>`.
-4. В секции цен применить ту же разметку, что в собранном черновике: класс `prices` у `<section>`, обёртка `.price-board` вокруг `.price-grid` и `h3.price-sub + ul.price-extra`, объединённое примечание со ссылкой у второго тарифа, без белой карточки, `class="price-cta"` у кнопки (точные замены — в `tools/build-draft.mjs`, шаг 7).
-5. В секции географии: класс `geo` у `<section>`, заменить два inline-списка на `class="geo-list"` и `class="geo-list geo-list--cities"`, убрать `style="text-decoration:none;font-weight:600"` у 16 ссылок, карточки — `class="card card--white geo-card"` (без inline padding), кнопку обернуть в `<div class="geo-cta">` (точные замены — шаг 8).
+4. В секции цен применить ту же разметку, что в собранном черновике: класс `prices` у `<section>`, обёртка `.price-board` вокруг `.price-grid` и `h3.price-sub + ul.price-extra`, объединённое примечание со ссылкой у второго тарифа, без белой карточки, `class="price-cta"` у кнопки (точные замены — в `tools/build-draft.mjs`, шаг 7 / `tools/patch-prod.mjs`).
+5. В секции географии: класс `geo` у `<section>`, заменить два inline-списка на `class="geo-list"` и `class="geo-list geo-list--cities"`, убрать `style="text-decoration:none;font-weight:600"` у 16 ссылок, карточки — `class="card card--white geo-card"` (без inline padding), кнопку обернуть в `<div class="geo-cta">` (шаг 8).
 6. Переставить секции «Работаем по всему Брянску и области» и «Гарантируем…» местами; у географии снять `section--soft`, у гарантий добавить `section--soft` и класс `guarantees` (шаг 9; в `geo.css` у `.geo-card` уже есть рамка `1px solid var(--line)`). Секции «Как мы работаем» добавить класс `how` (шаг 10).
 7. Проверить 1440/1024/768/390/360/320; откат — вернуть прежний `index.html` из бэкапа и удалить шесть CSS-файлов.
