@@ -63,14 +63,23 @@
 - **Телефон (≤640 px):** одна колонка строк «иконка 40 px слева — заголовок 16 px и текст 14,5 px справа», строки разделены линией, padding 16 px; на 390 высота 620 → **541 px**, на 320 — 689 → **567 px**.
 - Высота секции на 1440: 433 → **343 px**. Тексты, H2, 4 иконки и порядок пунктов не менялись; контраст описаний `#5c6670` на `#f5f6f8` — 5,41:1.
 
+### Что изменено в блоке «Как мы работаем»
+
+Раньше это были 4 разноцветные карточки с тенью (белые и голубые `#e5eef3`, причём на телефоне 03 и 04 менялись цветами). Теперь — маршрут заявки (`.how`):
+
+- **Десктоп (≥961 px):** 4 колонки по 280 px, `gap: 0`; сквозная линия `1px #e5e8ec` по верху (`border-top`), на ней красные точки 9 px в начале каждой колонки; вертикальных разделителей нет. Номера `01–04` — 28 px / 800 красные под линией, заголовок 18 px / 800, описание 15 px / 1.5 `#5c6670`; у первых трёх колонок `padding-right: 28px`. Фоны, радиусы и тени убраны.
+- **Планшет и телефон (≤960 px):** вертикальный маршрут в одну колонку: красная точка, линия, номер 18 px и заголовок 17 px в одной строке, описание 15 px / 1.45 под заголовком; `max-width` описания 560 px на планшете. Последний шаг без линии и нижнего отступа.
+- Высота секции: 1440 — 393 → **344 px**; 768 — 515 → **402 px**; 390 — 506 → **468 px**; 320 — 549 → **468 px** (шрифт описаний при этом 15 px вместо 13,5 и ширина ~228–286 px вместо 110–139).
+- Тексты, H2, номера 01–04 и порядок шагов не менялись.
+
 ### Технические отличия черновика от боевого (только для безопасного предпросмотра)
 
 - `<meta name="robots" content="noindex, nofollow">` и `robots.txt` с `Disallow: /`.
 - Яндекс.Метрика не подключается: вызов `loadYm()` отключён, `mc.yandex.ru/watch`-пиксель и preconnect удалены. Cookie-баннер работает как на боевом (без загрузки счётчика).
 - Форма заявки не отправляет данные: перехват `fetch` показывает «Не удалось отправить (черновик — отправка отключена). Позвоните нам: +7 967 970 53 50».
 - Ссылки на внутренние страницы (`/uslugi/`, `/ceny/`, …) ведут на боевой сайт; ассеты (CSS, картинки, favicon) — локальные, с префиксом `/evakuator32-br-hero-draft/`.
-- Добавлены `<link>` на `_astro/hero-mobile.css`, `_astro/prices.css`, `_astro/geo.css` и `_astro/guarantees.css`, пустой декоративный `<div class="hero-scrim-m" aria-hidden="true"></div>` сразу после `.hero__bg`, класс `prices` на секцию цен, обёртка `.price-board` (`.price-board__main` + `.price-board__extra`), класс `price-cta` у кнопки. Белая карточка про внедорожники удалена, её текст и ссылка перенесены в примечание второго тарифа.
-- В блоке географии: секция получила класс `geo`, списки — `geo-list` и `geo-list geo-list--cities`, у 16 ссылок убраны inline-стили, карточки — `geo-card` (убраны inline `padding:22px`), обёртка кнопки — `geo-cta`. Тексты и href не менялись. Секции географии и гарантий переставлены; у географии снят `section--soft` (белая, карточки с рамкой), у гарантий добавлены `section--soft` и класс `guarantees`.
+- Добавлены `<link>` на `_astro/hero-mobile.css`, `_astro/prices.css`, `_astro/geo.css`, `_astro/guarantees.css` и `_astro/how.css`, пустой декоративный `<div class="hero-scrim-m" aria-hidden="true"></div>` сразу после `.hero__bg`, класс `prices` на секцию цен, обёртка `.price-board` (`.price-board__main` + `.price-board__extra`), класс `price-cta` у кнопки. Белая карточка про внедорожники удалена, её текст и ссылка перенесены в примечание второго тарифа.
+- В блоке географии: секция получила класс `geo`, списки — `geo-list` и `geo-list geo-list--cities`, у 16 ссылок убраны inline-стили, карточки — `geo-card` (убраны inline `padding:22px`), обёртка кнопки — `geo-cta`. Тексты и href не менялись. Секции географии и гарантий переставлены; у географии снят `section--soft` (белая, карточки с рамкой), у гарантий добавлены `section--soft` и класс `guarantees`; секция «Как мы работаем» получила класс `how` (разметка шагов не менялась).
 
 Тексты, H1, `<title>`, description, canonical, JSON-LD, alt-тексты, ссылки `tel:` — как на боевом (кроме `noindex`). В блоке цен изменены только примечание второго тарифа (объединено с белой карточкой) и удалён её дублирующий заголовок.
 
@@ -81,16 +90,16 @@ node tools/build-draft.mjs    # скачивает боевую главную �
 node tools/check-draft.mjs    # проверяет ссылки/ассеты и флаги черновика
 ```
 
-Исходники правок: `src-overrides/hero-mobile.css`, `src-overrides/prices.css`, `src-overrides/geo.css`, `src-overrides/guarantees.css`. Сборщик кладёт их в `_astro/` и патчит разметку (шаги 6–10 в `patchHtml`).
+Исходники правок: `src-overrides/hero-mobile.css`, `src-overrides/prices.css`, `src-overrides/geo.css`, `src-overrides/guarantees.css`, `src-overrides/how.css`. Сборщик кладёт их в `_astro/` и патчит разметку (шаги 6–11 в `patchHtml`).
 
 ## Перенос на боевой сайт (после одобрения черновика)
 
 1. На хостинге сохранить бэкап `index.html` и `_astro/`.
-2. Залить `hero-mobile.css`, `prices.css`, `geo.css` и `guarantees.css` в `/_astro/`.
+2. Залить `hero-mobile.css`, `prices.css`, `geo.css`, `guarantees.css` и `how.css` в `/_astro/`.
 3. В боевом `index.html` перед `</head>` добавить
-   `<link rel="stylesheet" href="/_astro/hero-mobile.css?v=1">`, `<link rel="stylesheet" href="/_astro/prices.css?v=1">`, `<link rel="stylesheet" href="/_astro/geo.css?v=1">` и `<link rel="stylesheet" href="/_astro/guarantees.css?v=1">`,
+   `<link rel="stylesheet" href="/_astro/hero-mobile.css?v=1">`, `<link rel="stylesheet" href="/_astro/prices.css?v=1">`, `<link rel="stylesheet" href="/_astro/geo.css?v=1">`, `<link rel="stylesheet" href="/_astro/guarantees.css?v=1">` и `<link rel="stylesheet" href="/_astro/how.css?v=1">`,
    а сразу после закрывающего `</div>` блока `.hero__bg` — `<div class="hero-scrim-m" aria-hidden="true"></div>`.
 4. В секции цен применить ту же разметку, что в собранном черновике: класс `prices` у `<section>`, обёртка `.price-board` вокруг `.price-grid` и `h3.price-sub + ul.price-extra`, объединённое примечание со ссылкой у второго тарифа, без белой карточки, `class="price-cta"` у кнопки (точные замены — в `tools/build-draft.mjs`, шаг 7).
 5. В секции географии: класс `geo` у `<section>`, заменить два inline-списка на `class="geo-list"` и `class="geo-list geo-list--cities"`, убрать `style="text-decoration:none;font-weight:600"` у 16 ссылок, карточки — `class="card card--white geo-card"` (без inline padding), кнопку обернуть в `<div class="geo-cta">` (точные замены — шаг 8).
-6. Переставить секции «Работаем по всему Брянску и области» и «Гарантируем…» местами; у географии снять `section--soft`, у гарантий добавить `section--soft` и класс `guarantees` (шаг 9; в `geo.css` у `.geo-card` уже есть рамка `1px solid var(--line)`).
-7. Проверить 1440/1024/768/390/360/320; откат — вернуть прежний `index.html` из бэкапа и удалить четыре CSS-файла.
+6. Переставить секции «Работаем по всему Брянску и области» и «Гарантируем…» местами; у географии снять `section--soft`, у гарантий добавить `section--soft` и класс `guarantees` (шаг 9; в `geo.css` у `.geo-card` уже есть рамка `1px solid var(--line)`). Секции «Как мы работаем» добавить класс `how` (шаг 10).
+7. Проверить 1440/1024/768/390/360/320; откат — вернуть прежний `index.html` из бэкапа и удалить пять CSS-файлов.

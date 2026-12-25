@@ -281,11 +281,22 @@ function patchHtml(html) {
   geoSec = geoSec.replace(geoTag, '<section class="section section--left geo">');
   out = out.slice(0, gStart) + geoSec + between + gSec + out.slice(geoEnd2);
 
-  // 10) наши CSS — последними в head
+  // 10) «Как мы работаем»: секция получает класс how (маршрут заявки)
+  const stepsIdx = out.indexOf('<div class="steps">');
+  if (stepsIdx < 0) throw new Error('steps block not found');
+  const howSecStart = out.lastIndexOf('<section', stepsIdx);
+  const howOpenEnd = out.indexOf('>', howSecStart);
+  const howTag = out.slice(howSecStart, howOpenEnd + 1);
+  if (howTag !== '<section class="section section--left">') {
+    throw new Error('unexpected how section tag: ' + howTag);
+  }
+  out = out.slice(0, howSecStart) + '<section class="section section--left how">' + out.slice(howOpenEnd + 1);
+
+  // 11) наши CSS — последними в head
   if (!out.includes('</head>')) throw new Error('</head> not found');
   out = out.replace(
     '</head>',
-    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=4">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/geo.css?v=2">\n  <link rel="stylesheet" href="${BASE}/_astro/guarantees.css?v=1">\n</head>`,
+    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=4">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/geo.css?v=2">\n  <link rel="stylesheet" href="${BASE}/_astro/guarantees.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/how.css?v=1">\n</head>`,
   );
 
   out = out.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Draft preview of evakuator32-br.ru homepage: mobile hero + prices + geo links overrides. noindex; Metrika and lead sending disabled. -->');
@@ -349,6 +360,10 @@ async function main() {
     path.join(ROOT, 'src-overrides', 'guarantees.css'),
     path.join(ROOT, '_astro', 'guarantees.css'),
   );
+  fs.copyFileSync(
+    path.join(ROOT, 'src-overrides', 'how.css'),
+    path.join(ROOT, '_astro', 'how.css'),
+  );
 
   fs.writeFileSync(path.join(ROOT, '.nojekyll'), '');
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
@@ -375,7 +390,9 @@ async function main() {
     hasPricesCssLink: html.includes(`${BASE}/_astro/prices.css?v=1`),
     hasGeoCssLink: html.includes(`${BASE}/_astro/geo.css?v=2`),
     hasGuaranteesCssLink: html.includes(`${BASE}/_astro/guarantees.css?v=1`),
+    hasHowCssLink: html.includes(`${BASE}/_astro/how.css?v=1`),
     guaranteesClass: html.includes('<section class="section section--soft section--left guarantees">'),
+    howClass: html.includes('<section class="section section--left how">') && html.includes('<div class="steps">'),
     geoList: html.includes('class="geo-list geo-list--cities"') && html.includes('<section class="section section--left geo">'),
     geoInlineRemoved: !html.includes('text-decoration:none;font-weight:600') && !html.includes('columns:2'),
     formGuard: html.includes('черновик — отправка отключена'),
@@ -383,6 +400,7 @@ async function main() {
     pricesCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'prices.css')),
     geoCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'geo.css')),
     guaranteesCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'guarantees.css')),
+    howCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'how.css')),
   }));
 }
 

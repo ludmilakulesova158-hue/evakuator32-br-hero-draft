@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Блок «Как мы работаем» — маршрут заявки.
+   Вместо 4 разноцветных карточек с тенью — тонкая линия-маршрут с красными
+   точками-станциями и крупными красными номерами 01–04.
+   Десктоп: горизонтальный маршрут; ≤960: вертикальный.
+   Тексты, H2 и номера шагов не меняются; подключается только на главной.
+   ========================================================================== */
+
+.how .section__title {
+  margin-bottom: 28px;
+}
+
+/* ---------- Десктоп: горизонтальный маршрут ---------- */
+.how .steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 0;
+  row-gap: 0;
+  counter-reset: none;
+}
+
+.how .steps .step {
+  position: relative;
+  padding: 22px 28px 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.how .steps .step:last-child {
+  padding-right: 0;
+}
+
+/* Красная точка-станция на линии маршрута */
+.how .steps .step::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.how .steps .step__n {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0 0 10px;
+  border-radius: 0;
+  color: var(--red);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.how .steps .step .feature__t {
+  margin: 0 0 6px;
+  color: var(--graphite-900);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.how .steps .step .feature__d {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* ---------- Планшет и телефон: вертикальный маршрут ---------- */
+@media (max-width: 960px) {
+  .how .section__title {
+    margin-bottom: 24px;
+  }
+
+  .how .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .how .steps .step {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: baseline;
+    padding: 0 0 22px 28px;
+    border-top: 0;
+  }
+
+  .how .steps .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .how .steps .step::before {
+    top: 7px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+  }
+
+  /* Вертикальная линия от точки к следующей */
+  .how .steps .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    bottom: -6px;
+    left: 4px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .how .steps .step__n {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .how .steps .step .feature__t {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  .how .steps .step .feature__d {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 4px 0 0;
+    max-width: 560px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 640px) {
+  .how .section__title {
+    margin-bottom: 20px;
+  }
+}
