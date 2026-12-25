@@ -52,7 +52,7 @@ const checks = {
   form_guard: html.includes('черновик — отправка отключена'),
   css_link_last: (() => { const i = html.search(new RegExp(`${BASE}/_astro/hero-mobile\\.css\\?v=\\d+`)); return i > html.indexOf('BaseLayout.') && i < html.indexOf('</head>'); })(),
   cookie_css_v2: fs.readFileSync(path.join(ROOT, '_astro/hero-mobile.css'), 'utf8').includes('font-size: 11.5px'),
-  hero_fullscreen: fs.readFileSync(path.join(ROOT, '_astro/hero-mobile.css'), 'utf8').includes('min-height: calc(100dvh - 65px)'),
+  hero_fullscreen: (() => { const c = fs.readFileSync(path.join(ROOT, '_astro/hero-mobile.css'), 'utf8'); return c.includes('min-height: calc(100svh - 65px)') && !c.includes('100dvh'); })(),
   h1_count_1: (html.match(/<h1\b/g) || []).length === 1,
   has_scrim: html.includes('<div class="hero-scrim-m" aria-hidden="true"></div>'),
   h1_text_same: html.includes('<h1>Вызвать эвакуатор <span class="nb">в Брянске</span> <span class="nb">и области</span></h1>'),
