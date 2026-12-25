@@ -72,13 +72,19 @@
 - Высота секции: 1440 — 393 → **344 px**; 768 — 515 → **402 px**; 390 — 506 → **468 px**; 320 — 549 → **468 px** (шрифт описаний при этом 15 px вместо 13,5 и ширина ~228–286 px вместо 110–139).
 - Тексты, H2, номера 01–04 и порядок шагов не менялись.
 
+### Отзывы клиентов — стрелки слайдера справа на мобильных
+
+- В мобильной версии (≤640 px) блок управления слайдером `.reviews__ctrls` переносится на строку под лид и прижимается к правому краю: `.reviews__top .reviews__ctrls { margin-left: auto; }` в `reviews.css`. Раньше на узких экранах он вставал слева.
+- Кнопки остались прежними кружками 44×44 (`border-radius: 50%`, белый фон, рамка, тень; у активной — красный hover, у недоступной — `opacity: .35`).
+- Замеры: на 390 кнопки на x=272…370 (правый край контейнера 370), на 320 — x=208…306, на 430 — x=312…410; на 480, 560, 640, 768, 1024 и 1440 позиция прежняя (у правого края, `rightGap: 0`). Слайдер работает: `scrollLeft` 0 → 317 → 0 по «next»/«prev», `disabled` переключается. Разметка, тексты, отзывы и виджет Яндекса не менялись.
+
 ### Технические отличия черновика от боевого (только для безопасного предпросмотра)
 
 - `<meta name="robots" content="noindex, nofollow">` и `robots.txt` с `Disallow: /`.
 - Яндекс.Метрика не подключается: вызов `loadYm()` отключён, `mc.yandex.ru/watch`-пиксель и preconnect удалены. Cookie-баннер работает как на боевом (без загрузки счётчика).
 - Форма заявки не отправляет данные: перехват `fetch` показывает «Не удалось отправить (черновик — отправка отключена). Позвоните нам: +7 967 970 53 50».
 - Ссылки на внутренние страницы (`/uslugi/`, `/ceny/`, …) ведут на боевой сайт; ассеты (CSS, картинки, favicon) — локальные, с префиксом `/evakuator32-br-hero-draft/`.
-- Добавлены `<link>` на `_astro/hero-mobile.css`, `_astro/prices.css`, `_astro/geo.css`, `_astro/guarantees.css` и `_astro/how.css`, пустой декоративный `<div class="hero-scrim-m" aria-hidden="true"></div>` сразу после `.hero__bg`, класс `prices` на секцию цен, обёртка `.price-board` (`.price-board__main` + `.price-board__extra`), класс `price-cta` у кнопки. Белая карточка про внедорожники удалена, её текст и ссылка перенесены в примечание второго тарифа.
+- Добавлены `<link>` на `_astro/hero-mobile.css`, `_astro/prices.css`, `_astro/geo.css`, `_astro/guarantees.css`, `_astro/how.css` и `_astro/reviews.css`, пустой декоративный `<div class="hero-scrim-m" aria-hidden="true"></div>` сразу после `.hero__bg`, класс `prices` на секцию цен, обёртка `.price-board` (`.price-board__main` + `.price-board__extra`), класс `price-cta` у кнопки. Белая карточка про внедорожники удалена, её текст и ссылка перенесены в примечание второго тарифа.
 - В блоке географии: секция получила класс `geo`, списки — `geo-list` и `geo-list geo-list--cities`, у 16 ссылок убраны inline-стили, карточки — `geo-card` (убраны inline `padding:22px`), обёртка кнопки — `geo-cta`. Тексты и href не менялись. Секции географии и гарантий переставлены; у географии снят `section--soft` (белая, карточки с рамкой), у гарантий добавлены `section--soft` и класс `guarantees`; секция «Как мы работаем» получила класс `how` (разметка шагов не менялась).
 
 Тексты, H1, `<title>`, description, canonical, JSON-LD, alt-тексты, ссылки `tel:` — как на боевом (кроме `noindex`). В блоке цен изменены только примечание второго тарифа (объединено с белой карточкой) и удалён её дублирующий заголовок.
@@ -90,16 +96,16 @@ node tools/build-draft.mjs    # скачивает боевую главную �
 node tools/check-draft.mjs    # проверяет ссылки/ассеты и флаги черновика
 ```
 
-Исходники правок: `src-overrides/hero-mobile.css`, `src-overrides/prices.css`, `src-overrides/geo.css`, `src-overrides/guarantees.css`, `src-overrides/how.css`. Сборщик кладёт их в `_astro/` и патчит разметку (шаги 6–11 в `patchHtml`).
+Исходники правок: `src-overrides/hero-mobile.css`, `src-overrides/prices.css`, `src-overrides/geo.css`, `src-overrides/guarantees.css`, `src-overrides/how.css`, `src-overrides/reviews.css`. Сборщик кладёт их в `_astro/` и патчит разметку (шаги 6–11 в `patchHtml`).
 
 ## Перенос на боевой сайт (после одобрения черновика)
 
 1. На хостинге сохранить бэкап `index.html` и `_astro/`.
-2. Залить `hero-mobile.css`, `prices.css`, `geo.css`, `guarantees.css` и `how.css` в `/_astro/`.
+2. Залить `hero-mobile.css`, `prices.css`, `geo.css`, `guarantees.css`, `how.css` и `reviews.css` в `/_astro/`.
 3. В боевом `index.html` перед `</head>` добавить
-   `<link rel="stylesheet" href="/_astro/hero-mobile.css?v=1">`, `<link rel="stylesheet" href="/_astro/prices.css?v=1">`, `<link rel="stylesheet" href="/_astro/geo.css?v=1">`, `<link rel="stylesheet" href="/_astro/guarantees.css?v=1">` и `<link rel="stylesheet" href="/_astro/how.css?v=1">`,
+   `<link rel="stylesheet" href="/_astro/hero-mobile.css?v=1">`, `<link rel="stylesheet" href="/_astro/prices.css?v=1">`, `<link rel="stylesheet" href="/_astro/geo.css?v=1">`, `<link rel="stylesheet" href="/_astro/guarantees.css?v=1">`, `<link rel="stylesheet" href="/_astro/how.css?v=1">` и `<link rel="stylesheet" href="/_astro/reviews.css?v=1">`,
    а сразу после закрывающего `</div>` блока `.hero__bg` — `<div class="hero-scrim-m" aria-hidden="true"></div>`.
 4. В секции цен применить ту же разметку, что в собранном черновике: класс `prices` у `<section>`, обёртка `.price-board` вокруг `.price-grid` и `h3.price-sub + ul.price-extra`, объединённое примечание со ссылкой у второго тарифа, без белой карточки, `class="price-cta"` у кнопки (точные замены — в `tools/build-draft.mjs`, шаг 7).
 5. В секции географии: класс `geo` у `<section>`, заменить два inline-списка на `class="geo-list"` и `class="geo-list geo-list--cities"`, убрать `style="text-decoration:none;font-weight:600"` у 16 ссылок, карточки — `class="card card--white geo-card"` (без inline padding), кнопку обернуть в `<div class="geo-cta">` (точные замены — шаг 8).
 6. Переставить секции «Работаем по всему Брянску и области» и «Гарантируем…» местами; у географии снять `section--soft`, у гарантий добавить `section--soft` и класс `guarantees` (шаг 9; в `geo.css` у `.geo-card` уже есть рамка `1px solid var(--line)`). Секции «Как мы работаем» добавить класс `how` (шаг 10).
-7. Проверить 1440/1024/768/390/360/320; откат — вернуть прежний `index.html` из бэкапа и удалить пять CSS-файлов.
+7. Проверить 1440/1024/768/390/360/320; откат — вернуть прежний `index.html` из бэкапа и удалить шесть CSS-файлов.
