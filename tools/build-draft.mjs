@@ -258,11 +258,34 @@ function patchHtml(html) {
 
   out = out.slice(0, geoSecStart) + geo + out.slice(geoSecEnd);
 
-  // 9) наши CSS — последними в head
+  // 9) меняем местами «Работаем по всему Брянску и области» и «Гарантируем…»;
+  //    фон чередуем: гео — белая секция, гарантии — на светлом фоне (как было у гео)
+  const guaranteeAnchor = out.indexOf('time-twenty-four-192.webp');
+  const geoAnchor2 = out.indexOf('bryansk-bezhickij-rajon');
+  if (guaranteeAnchor < 0 || geoAnchor2 < 0) throw new Error('swap anchors not found');
+  const gStart = out.lastIndexOf('<section', guaranteeAnchor);
+  const gEnd = out.indexOf('</section>', gStart) + '</section>'.length;
+  const geoSecStart2 = out.lastIndexOf('<section', geoAnchor2);
+  const geoEnd2 = out.indexOf('</section>', geoSecStart2) + '</section>'.length;
+  if (!(gStart >= 0 && gEnd > gStart && geoSecStart2 >= gEnd && geoEnd2 > geoSecStart2)) {
+    throw new Error('unexpected geo/guarantee order before swap');
+  }
+  const between = out.slice(gEnd, geoSecStart2);
+  if (between.trim() !== '') throw new Error('unexpected content between geo and guarantee sections');
+  let gSec = out.slice(gStart, gEnd);
+  let geoSec = out.slice(geoSecStart2, geoEnd2);
+  const gTag = '<section class="section section--left">';
+  const geoTag = '<section class="section section--soft section--left geo">';
+  if (!gSec.startsWith(gTag) || !geoSec.startsWith(geoTag)) throw new Error('unexpected tags before swap');
+  gSec = gSec.replace(gTag, '<section class="section section--soft section--left">');
+  geoSec = geoSec.replace(geoTag, '<section class="section section--left geo">');
+  out = out.slice(0, gStart) + geoSec + between + gSec + out.slice(geoEnd2);
+
+  // 10) наши CSS — последними в head
   if (!out.includes('</head>')) throw new Error('</head> not found');
   out = out.replace(
     '</head>',
-    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=4">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/geo.css?v=1">\n</head>`,
+    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=4">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/geo.css?v=2">\n</head>`,
   );
 
   out = out.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Draft preview of evakuator32-br.ru homepage: mobile hero + prices + geo links overrides. noindex; Metrika and lead sending disabled. -->');
@@ -346,8 +369,8 @@ async function main() {
     metrikaCallDisabled: html.includes('/* draft: Metrika disabled */'),
     hasCssLink: html.includes(`${BASE}/_astro/hero-mobile.css?v=4`),
     hasPricesCssLink: html.includes(`${BASE}/_astro/prices.css?v=1`),
-    hasGeoCssLink: html.includes(`${BASE}/_astro/geo.css?v=1`),
-    geoList: html.includes('class="geo-list geo-list--cities"') && html.includes('<section class="section section--soft section--left geo">'),
+    hasGeoCssLink: html.includes(`${BASE}/_astro/geo.css?v=2`),
+    geoList: html.includes('class="geo-list geo-list--cities"') && html.includes('<section class="section section--left geo">'),
     geoInlineRemoved: !html.includes('text-decoration:none;font-weight:600') && !html.includes('columns:2'),
     formGuard: html.includes('черновик — отправка отключена'),
     cssAsset: fs.existsSync(path.join(ROOT, '_astro', 'hero-mobile.css')),

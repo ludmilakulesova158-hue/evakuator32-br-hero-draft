@@ -16,6 +16,7 @@
 
 .geo .geo-card {
   padding: 22px;
+  border: 1px solid var(--line);
 }
 
 .geo .geo-card h3 {
