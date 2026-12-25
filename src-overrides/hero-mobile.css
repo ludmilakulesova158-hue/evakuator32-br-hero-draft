@@ -251,10 +251,24 @@
 
   .topbar__phone svg {
     display: block;
+    width: 20px;
+    height: 20px;
   }
 
   .topbar__phone span {
     display: none;
+  }
+
+  /* телефон-иконка — в той же плашке, что и кнопка MAX (btn--onlight): фон, рамка 2 px, те же 44×44 */
+  .topbar__phone {
+    background: #ffffff24;
+    border: 2px solid #ffffff4d;
+  }
+
+  .topbar__phone:hover,
+  .topbar__phone:active {
+    background: #ffffff3d;
+    border-color: #ffffff80;
   }
 }
 
