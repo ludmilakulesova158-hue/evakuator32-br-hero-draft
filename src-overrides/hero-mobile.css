@@ -27,7 +27,9 @@
 
   .hero,
   body.cookie-open .hero {
-    min-height: 0;
+    /* Первый экран занимает всю высоту окна: под кнопкой тёмный фон, второй блок не виден */
+    min-height: calc(100svh - 65px);
+    min-height: calc(100dvh - 65px);
   }
 
   .hero {
@@ -93,7 +95,7 @@
 
   .hero .hero__actions {
     order: 5;
-    margin: 0;
+    margin: 12px 0 0;
     padding: 0 20px;
     gap: 12px;
   }
@@ -126,6 +128,10 @@
 @media (max-width: 600px) {
   .hero {
     padding-bottom: 38px;
+  }
+
+  .hero .hero__actions {
+    margin-top: 16px;
   }
 
   .hero h1 {
@@ -302,5 +308,22 @@
     width: 44px;
     height: 44px;
     min-width: 44px;
+  }
+}
+
+/* ---------- Узкие экраны (≤359): убираем горизонтальную прокрутку 3 px из блока цен ---------- */
+@media (max-width: 359px) {
+  .two-col.complex {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .complex > * {
+    min-width: 0;
+  }
+
+  .complex__ctas .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 }
