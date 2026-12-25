@@ -61,6 +61,13 @@ const checks = {
   tel_links_kept: html.includes('href="tel:+79679705350"'),
   internal_links_to_prod: html.includes('href="https://evakuator32-br.ru/uslugi/"'),
   root_links_scoped: html.includes(`href="${BASE}/"`),
+  prices_css_link: (() => { const h = html.indexOf(`${BASE}/_astro/hero-mobile.css`); const p = html.search(new RegExp(`${BASE}/_astro/prices\\.css\\?v=\\d+`)); return p > h && p < html.indexOf('</head>'); })(),
+  prices_board: html.includes('<div class="price-board">') && html.includes('<div class="price-board__main">') && html.includes('<div class="price-board__extra">'),
+  prices_cards_4: (html.match(/class="price-card"/g) || []).length === 4,
+  prices_extra_5: (() => { const m = html.match(/<ul class="price-extra">([\s\S]*?)<\/ul>/); return !!m && (m[1].match(/<li\b/g) || []).length === 5; })(),
+  prices_note_merged: html.includes('только полная погрузка на платформу, без буксировки на тросе.') && html.includes('class="price-card__more"') && html.includes('Подробнее об эвакуации внедорожников →'),
+  prices_promo_removed: !html.includes('padding:22px;margin-top:26px') && !html.includes('Внедорожники и кроссоверы — от 4 000 ₽'),
+  prices_cta: html.includes('<div class="price-cta">'),
 };
 
 console.log('[check-draft] local assets:', localAssets, '| problems:', problems.length);

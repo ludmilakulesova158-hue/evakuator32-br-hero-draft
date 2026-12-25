@@ -1,0 +1,320 @@
+/* ==========================================================================
+   Блок цен на главной («Сколько стоит вызвать эвакуатор в Брянске»).
+   Подключается только на главной, после BaseLayout.css и hero-mobile.css.
+   Одна белая панель-прайс: слева 4 основных тарифа, справа допуслуги.
+   Тексты, цены, H2/H3 и ссылки не меняются; десктоп и мобильная — одна сетка.
+   ========================================================================== */
+
+/* ---------- Заголовок и лид: плотнее связка, удобная длина строки ---------- */
+.prices .section__title {
+  margin-bottom: 16px;
+}
+
+.prices .section__lead {
+  max-width: 660px;
+  margin: 0 0 28px;
+}
+
+/* ---------- Панель-прайс ---------- */
+.price-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  padding: 26px 32px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+}
+
+.price-board__main {
+  padding-right: 40px;
+}
+
+.price-board__extra {
+  padding-left: 40px;
+  border-left: 1px solid var(--line);
+}
+
+/* ---------- Основные тарифы: строки прайса ---------- */
+.prices .price-grid {
+  display: block;
+}
+
+.prices .price-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "t p"
+    "n n";
+  align-items: baseline;
+  column-gap: 24px;
+  margin: 0;
+  padding: 15px 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.prices .price-card:first-child {
+  padding-top: 0;
+}
+
+.prices .price-card:last-child {
+  padding-bottom: 0;
+}
+
+.prices .price-card + .price-card {
+  border-top: 1px solid var(--line);
+}
+
+.prices .price-card__t {
+  grid-area: t;
+  min-height: 0;
+  color: var(--graphite-900);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.prices .price-card__p {
+  grid-area: p;
+  margin: 0;
+  color: var(--red);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.prices .price-card__n {
+  grid-area: n;
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.prices .price-card__more {
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prices .price-card__more:hover {
+  color: var(--red-700);
+}
+
+/* ---------- Дополнительные услуги: строки с точечным лидером ---------- */
+.prices .price-board__extra .price-sub {
+  margin: 0 0 4px;
+  color: var(--graphite-900);
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.prices .price-extra {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prices .price-extra li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 13px 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--graphite-900);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.prices .price-extra li + li {
+  border-top: 1px solid var(--line);
+}
+
+.prices .price-extra li:last-child {
+  padding-bottom: 0;
+}
+
+.prices .price-extra li > span,
+.prices .price-extra li > a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: inherit;
+}
+
+.prices .price-extra li > span::after,
+.prices .price-extra li > a::after {
+  content: "";
+  flex: 1 1 auto;
+  min-width: 8px;
+  border-bottom: 1px dotted #b9c0c7;
+  transform: translateY(-3px);
+}
+
+.prices .price-extra li > a {
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prices .price-extra li > a:hover {
+  color: var(--red-700);
+}
+
+.prices .price-extra b {
+  flex: 0 0 auto;
+  color: var(--graphite-900);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Финальная кнопка ---------- */
+.prices .price-cta {
+  margin-top: 24px;
+}
+
+.prices .price-cta .btn {
+  min-height: 52px;
+  padding: 12px 22px;
+  border-color: var(--graphite-900);
+  font-size: 16px;
+}
+
+.prices .price-cta .btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ---------- Планшет: одна колонка внутри панели ---------- */
+@media (max-width: 960px) {
+  .price-board {
+    display: block;
+    padding: 22px 22px 20px;
+  }
+
+  .price-board__main {
+    padding-right: 0;
+  }
+
+  .price-board__extra {
+    margin-top: 18px;
+    padding: 16px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .prices .price-card__p {
+    font-size: 24px;
+  }
+}
+
+/* ---------- Телефон: компактнее, крупнее текст карточек ---------- */
+@media (max-width: 640px) {
+  .prices .section__lead {
+    margin-bottom: 22px;
+  }
+
+  .price-board {
+    padding: 16px 16px 14px;
+    border-radius: 16px;
+  }
+
+  .prices .price-card {
+    column-gap: 10px;
+    padding: 13px 0;
+  }
+
+  .prices .price-card__t {
+    font-size: 15.5px;
+    line-height: 1.28;
+  }
+
+  .prices .price-card__p {
+    font-size: 21px;
+  }
+
+  .prices .price-card__n {
+    margin-top: 5px;
+    font-size: 13.5px;
+  }
+
+  .prices .price-board__extra {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+
+  .prices .price-board__extra .price-sub {
+    margin-bottom: 2px;
+  }
+
+  .prices .price-extra li {
+    gap: 10px;
+    padding: 11px 0;
+  }
+
+  .prices .price-extra li > span::after,
+  .prices .price-extra li > a::after {
+    display: none;
+  }
+
+  .prices .price-cta {
+    margin-top: 18px;
+  }
+
+  .prices .price-cta .btn {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 20px;
+    font-size: 16px;
+  }
+}
+
+/* ---------- Узкие экраны (≤359) ---------- */
+@media (max-width: 359px) {
+  .price-board {
+    padding: 14px 12px 12px;
+  }
+
+  .prices .price-card {
+    column-gap: 8px;
+    padding: 12px 0;
+  }
+
+  .prices .price-card__t {
+    font-size: 15px;
+  }
+
+  .prices .price-card__p {
+    font-size: 20px;
+  }
+
+  .prices .price-card__n {
+    font-size: 13px;
+  }
+
+  .prices .price-extra li {
+    gap: 8px;
+    font-size: 14.5px;
+  }
+
+  .prices .price-extra b {
+    font-size: 14px;
+  }
+}

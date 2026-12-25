@@ -180,14 +180,59 @@ function patchHtml(html) {
   const bgEnd = findMatchingDivEnd(out, bgStart);
   out = out.slice(0, bgEnd) + '<div class="hero-scrim-m" aria-hidden="true"></div>' + out.slice(bgEnd);
 
-  // 7) наш мобильный CSS — последним в head
+  // 7) блок цен: одна панель-прайс (тарифы слева, допуслуги справа) без дублирующей белой карточки
+  const gridStart0 = out.indexOf('<div class="price-grid">');
+  if (gridStart0 < 0) throw new Error('price-grid not found');
+  const secStart = out.lastIndexOf('<section', gridStart0);
+  const secTagEnd = out.indexOf('>', secStart);
+  const secTag = out.slice(secStart, secTagEnd + 1);
+  if (secTag !== '<section class="section section--soft section--left">') {
+    throw new Error('unexpected price section tag: ' + secTag);
+  }
+  out = out.slice(0, secStart) + '<section class="section section--soft section--left prices">' + out.slice(secTagEnd + 1);
+
+  const noteOld = 'Полноприводные авто и АКПП — только полная погрузка</p>';
+  if (!out.includes(noteOld)) throw new Error('crossover note not found');
+  out = out.replace(
+    noteOld,
+    'Полноприводные авто и АКПП — только полная погрузка на платформу, без буксировки на тросе. <a class="price-card__more" href="https://evakuator32-br.ru/uslugi/evakuator-vnedorozhnik/">Подробнее об эвакуации внедорожников →</a></p>',
+  );
+
+  const gridStart = out.indexOf('<div class="price-grid">');
+  const gridEnd = findMatchingDivEnd(out, gridStart);
+  const subStart = out.indexOf('<h3 class="price-sub">', gridEnd);
+  const ulStart = subStart >= 0 ? out.indexOf('<ul class="price-extra">', subStart) : -1;
+  const ulClose = ulStart >= 0 ? out.indexOf('</ul>', ulStart) : -1;
+  if (gridEnd < 0 || subStart < 0 || ulStart < 0 || ulClose < 0) throw new Error('price extras markup not found');
+  const ulEnd = ulClose + '</ul>'.length;
+  const board =
+    '<div class="price-board">' +
+    '<div class="price-board__main">' + out.slice(gridStart, gridEnd) + '</div>' +
+    '<div class="price-board__extra">' + out.slice(subStart, ulEnd) + '</div>' +
+    '</div>';
+  out = out.slice(0, gridStart) + board + out.slice(ulEnd);
+
+  const promoStart = out.indexOf('<div class="card card--white" style="padding:22px;margin-top:26px">');
+  if (promoStart < 0) throw new Error('promo card not found');
+  const promoEnd = findMatchingDivEnd(out, promoStart);
+  const promoHtml = out.slice(promoStart, promoEnd);
+  if (!promoHtml.includes('Внедорожники и кроссоверы') || !promoHtml.includes('evakuator-vnedorozhnik')) {
+    throw new Error('promo card content unexpected');
+  }
+  out = out.slice(0, promoStart) + out.slice(promoEnd);
+
+  const ctaOld = '<div style="margin-top:26px"> <a class="btn btn--outline btn--lg" href="https://evakuator32-br.ru/ceny/">';
+  if (!out.includes(ctaOld)) throw new Error('price CTA wrapper not found');
+  out = out.replace(ctaOld, '<div class="price-cta"> <a class="btn btn--outline btn--lg" href="https://evakuator32-br.ru/ceny/">');
+
+  // 8) наши CSS — последними в head
   if (!out.includes('</head>')) throw new Error('</head> not found');
   out = out.replace(
     '</head>',
-    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=4">\n</head>`,
+    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=4">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n</head>`,
   );
 
-  out = out.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Draft preview of evakuator32-br.ru homepage: mobile hero override only. noindex; Metrika and lead sending disabled. -->');
+  out = out.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Draft preview of evakuator32-br.ru homepage: mobile hero + prices block overrides. noindex; Metrika and lead sending disabled. -->');
   return out;
 }
 
@@ -230,11 +275,15 @@ async function main() {
   const html = patchHtml(htmlRaw);
   fs.writeFileSync(path.join(ROOT, 'index.html'), html);
 
-  // наш мобильный CSS
+  // наши CSS
   fs.mkdirSync(path.join(ROOT, '_astro'), { recursive: true });
   fs.copyFileSync(
     path.join(ROOT, 'src-overrides', 'hero-mobile.css'),
     path.join(ROOT, '_astro', 'hero-mobile.css'),
+  );
+  fs.copyFileSync(
+    path.join(ROOT, 'src-overrides', 'prices.css'),
+    path.join(ROOT, '_astro', 'prices.css'),
   );
 
   fs.writeFileSync(path.join(ROOT, '.nojekyll'), '');
@@ -259,8 +308,10 @@ async function main() {
     noindex: html.includes('<meta name="robots" content="noindex, nofollow">'),
     metrikaCallDisabled: html.includes('/* draft: Metrika disabled */'),
     hasCssLink: html.includes(`${BASE}/_astro/hero-mobile.css?v=4`),
+    hasPricesCssLink: html.includes(`${BASE}/_astro/prices.css?v=1`),
     formGuard: html.includes('черновик — отправка отключена'),
     cssAsset: fs.existsSync(path.join(ROOT, '_astro', 'hero-mobile.css')),
+    pricesCssAsset: fs.existsSync(path.join(ROOT, '_astro', 'prices.css')),
   }));
 }
 
