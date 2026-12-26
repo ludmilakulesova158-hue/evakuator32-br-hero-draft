@@ -328,3 +328,9 @@ node tools/check-draft.mjs    # проверяет ссылки/ассеты и 
 - В `@media (max-width: 640px)` все `.ua-sit` идут в одну колонку (`grid-column: 1 / -1`), `row-gap: 10px`, `padding: 11px 14px`, `gap: 10px`, иконка `36×36` (SVG `20×20`), шрифт `15px / 1.3`, радиус `16px`; красные стрелки снова показаны (`display: block`), тень `var(--shadow-hard)` и белый фон сохранены.
 - CSS `_astro/uslugi-a.css` — 20 310 байт, SHA-256 `55D75A53FE19B08C6B8D60EAD86633C980B975CD1E6500B3CB7A01292B5F0EB4`; HTML `/uslugi/index.html` — 79 015 байт, SHA-256 `A067BE503CB5912D2DE26A9AEC5DC15D4C9954FC24ED4C30B9CE44DC5B6C3FFF` (изменена только версия `uslugi-a.css?v=4` → `?v=5`). Залито через Timeweb File Manager; живой ответ 200, хэши совпали.
 - Проверено на живом: 1440 — 3 колонки, карточки 360 px, высота 72; 768 и 641 — 2 колонки; 640/390/320 — 1 колонка, ширина 600/350/292, высота 60/60/63, стрелки красные `rgb(225,29,46)` видны, `scrollWidth = clientWidth` на всех ширинах.
+
+### `/uslugi/`: красные стрелки в карточках услуг (27.12.2026)
+
+- В каталоге услуг `.ua-svc__arrow` теперь красная `var(--red)` по умолчанию (было `#aab2ba`); hover-сдвиг на 3 px сохранён. Размеры, сетка, иконки и тексты не менялись; стрелок 13.
+- CSS `_astro/uslugi-a.css` — 20 313 байт, SHA-256 `91904B6B18AB35DF0BF0234869A696658D790187C5573F97316CB9ACF4A7B77D`; HTML `/uslugi/index.html` — 79 015 байт, SHA-256 `F57AC7F74628B127388A5BB41C97191BF885F22E55E7FB7647C8E785498AE0A0` (только версия `uslugi-a.css?v=5` → `?v=6`). Залито через Timeweb File Manager; живой ответ 200, хэши совпали.
+- На живом 1440 и 390: все 13 стрелок `.ua-svc__arrow` — `rgb(225,29,46)`, `display: block`, `scrollWidth = clientWidth`.
