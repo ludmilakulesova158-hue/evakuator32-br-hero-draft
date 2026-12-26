@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Мобильная шапка на внутренних страницах: иконка телефона в той же плашке,
+   что и MAX (btn--onlight): фон #ffffff24, рамка 2px #ffffff4d, радиус 12px.
+   Только ≤640px, где телефон отображается иконкой; размеры и сетка шапки
+   не меняются. На главной эти правила уже есть в hero-mobile.css.
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .topbar__phone {
+    background: #ffffff24;
+    border: 2px solid #ffffff4d;
+    border-radius: 12px;
+  }
+
+  .topbar__phone:hover,
+  .topbar__phone:active {
+    background: #ffffff3d;
+    border-color: #ffffff80;
+  }
+}

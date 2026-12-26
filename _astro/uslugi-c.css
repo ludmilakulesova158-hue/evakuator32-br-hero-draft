@@ -1,0 +1,937 @@
+/* ==========================================================================
+   /uslugi/ — вариант C «Подбор за 30 секунд»
+   Тёмный герой с интерактивным подбором услуги, компактный каталог всех 14,
+   подсказки и финальный CTA. Подключается после BaseLayout.css.
+   ========================================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Тёмный герой + квиз ---------- */
+.uc-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 0 0 clamp(44px, 5vw, 68px);
+  background-color: var(--graphite-900);
+  background-image:
+    radial-gradient(900px 520px at 88% -10%, rgba(225, 29, 46, 0.22), transparent 62%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  color: #fff;
+}
+
+.uc-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.uc-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 clamp(26px, 3.4vw, 40px);
+  padding-top: 18px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.uc-crumbs a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+}
+
+.uc-crumbs a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.uc-crumbs .crumbs__sep {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.uc-crumbs .crumbs__cur {
+  color: #fff;
+}
+
+.uc-hero__grid {
+  display: grid;
+  grid-template-areas:
+    "intro quiz"
+    "cta quiz";
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 48px;
+  align-items: start;
+}
+
+.uc-hero__intro {
+  grid-area: intro;
+  padding-top: 6px;
+}
+
+.uc-hero__cta {
+  grid-area: cta;
+  align-self: start;
+  padding-top: 24px;
+}
+
+.uc-hero h1 {
+  max-width: 560px;
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: clamp(34px, 4.3vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.uc-hero__lead {
+  max-width: 540px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(15.5px, 1.3vw, 17.5px);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.uc-facts {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 8px 22px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.uc-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.uc-facts svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: #ff5964;
+}
+
+.btn.uc-btn {
+  min-height: 52px;
+  padding: 13px 24px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.btn.uc-btn svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.uc-hero .btn:focus-visible,
+.uc-hero .btn:focus {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Карточка подбора */
+.uc-quiz {
+  grid-area: quiz;
+  display: flex;
+  flex-direction: column;
+  min-height: 430px;
+  padding: clamp(20px, 2.5vw, 30px);
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+}
+
+.uc-quiz__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.uc-quiz__kicker {
+  margin: 0;
+  color: var(--red);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.uc-quiz__step {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.uc-quiz__bar {
+  height: 4px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.uc-quiz__bar i {
+  display: block;
+  width: 33.333%;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--red);
+  transition: width 0.22s ease;
+}
+
+.uc-quiz__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.uc-q {
+  margin: 0 0 15px;
+  color: var(--ink);
+  font-size: clamp(19px, 1.9vw, 23px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.uc-q:focus {
+  outline: none;
+}
+
+.uc-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.uc-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, box-shadow 0.14s;
+}
+
+.uc-opt svg {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  color: #b3bac2;
+  transition: color 0.14s, transform 0.14s;
+}
+
+.uc-opt:hover {
+  border-color: var(--red);
+  background: #fff8f8;
+  box-shadow: 0 4px 14px rgba(225, 29, 46, 0.08);
+}
+
+.uc-opt:hover svg {
+  color: var(--red);
+  transform: translateX(2px);
+}
+
+.uc-opt:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.uc-opt--wide {
+  grid-column: 1 / -1;
+}
+
+.uc-options--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.uc-options--single .uc-opt--wide {
+  grid-column: auto;
+}
+
+/* Результат подбора */
+.uc-result {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  animation: ucIn 0.18s ease both;
+}
+
+.uc-result__eyebrow {
+  margin: 0 0 6px;
+  color: var(--red);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.uc-result__title {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.uc-result__desc {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.uc-result__note {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.uc-result__also {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.uc-result__also a {
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.uc-result__also a:hover {
+  text-decoration: underline;
+}
+
+.uc-result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: auto;
+}
+
+.uc-result__actions .btn {
+  min-height: 48px;
+  padding: 12px 20px;
+  font-size: 14.5px;
+}
+
+.uc-result__actions .btn svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.uc-result__mine {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.uc-result__mine svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.14s;
+}
+
+.uc-result__mine:hover {
+  text-decoration: underline;
+}
+
+.uc-result__mine:hover svg {
+  transform: translateX(2px);
+}
+
+.uc-result__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.uc-linkbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.uc-linkbtn:hover {
+  color: var(--ink);
+}
+
+.uc-linkbtn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@keyframes ucIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Каталог всех услуг ---------- */
+.uc-catalog {
+  padding: clamp(46px, 6vw, 72px) 0;
+  background: var(--bg-soft);
+}
+
+.uc-kicker {
+  margin: 0 0 10px;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.uc-title {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.uc-sub {
+  max-width: 640px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.uc-cat-head {
+  margin-bottom: 22px;
+}
+
+.uc-svc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.uc-svc {
+  display: flex;
+  flex-direction: column;
+  padding: 17px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.16s, box-shadow 0.16s, transform 0.12s;
+}
+
+.uc-svc:hover {
+  border-color: #c7d0d8;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.uc-svc:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.uc-svc__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+
+.uc-svc__title {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.uc-svc__num {
+  flex: 0 0 18px;
+  color: #aab2ba;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.uc-svc__arrow {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: #aab2ba;
+  transition: color 0.16s, transform 0.16s;
+}
+
+.uc-svc:hover .uc-svc__arrow {
+  color: var(--red);
+  transform: translateX(3px);
+}
+
+.uc-svc__desc {
+  display: block;
+  padding-left: 27px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.46;
+}
+
+/* ---------- Подсказки ---------- */
+.uc-help {
+  padding: clamp(46px, 6vw, 72px) 0;
+  background: #fff;
+}
+
+.uc-help__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.uc-tip {
+  padding: 26px 26px 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.uc-tip--tinted {
+  border-color: transparent;
+  background: var(--blue-050);
+}
+
+.uc-tip__title {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.uc-tip p {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.uc-tip p:last-child {
+  margin-bottom: 0;
+}
+
+.uc-params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.uc-params span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.uc-params span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+/* ---------- Финальный CTA ---------- */
+.uc-cta {
+  padding: clamp(34px, 4.5vw, 56px) 0;
+  background: #fff;
+}
+
+.uc-cta__box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: clamp(26px, 4vw, 44px);
+  border-radius: 24px;
+  background: var(--graphite-900);
+  color: #fff;
+}
+
+.uc-cta__title {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.uc-cta__text {
+  max-width: 600px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.uc-cta .btn:focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- Мобильная плашка звонка ---------- */
+.uc-callbar {
+  display: none;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 960px) {
+  .uc-hero__grid {
+    grid-template-areas:
+      "intro"
+      "quiz"
+      "cta";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 20px;
+  }
+
+  .uc-hero__intro {
+    padding-top: 0;
+  }
+
+  .uc-hero__cta {
+    padding-top: 0;
+  }
+
+  .uc-quiz {
+    width: 100%;
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 640px) {
+  .uc-hero {
+    padding-bottom: 38px;
+  }
+
+  .uc-crumbs {
+    margin-bottom: 22px;
+    padding-top: 14px;
+    font-size: 12.5px;
+  }
+
+  .uc-hero h1 {
+    margin-bottom: 12px;
+    font-size: clamp(28px, 8.6vw, 38px);
+  }
+
+  .uc-hero__lead {
+    font-size: 15px;
+    line-height: 1.48;
+  }
+
+  .uc-hero__grid {
+    gap: 16px;
+  }
+
+  .uc-quiz {
+    min-height: 0;
+    padding: 18px 16px 16px;
+    border-radius: 20px;
+  }
+
+  .uc-quiz__bar {
+    margin-bottom: 14px;
+  }
+
+  .uc-q {
+    margin-bottom: 12px;
+    font-size: 19px;
+  }
+
+  .uc-options {
+    gap: 7px;
+  }
+
+  .uc-opt {
+    min-height: 46px;
+    padding: 10px 11px;
+    font-size: 13px;
+  }
+
+  .uc-facts {
+    gap: 8px 16px;
+    margin-bottom: 18px;
+  }
+
+  .uc-facts li {
+    font-size: 13.5px;
+  }
+
+  .btn.uc-btn {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 18px;
+    font-size: 15px;
+  }
+
+  .uc-result__desc {
+    font-size: 14px;
+  }
+
+  .uc-result__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .uc-result__actions .btn {
+    width: 100%;
+  }
+
+  .uc-result__mine {
+    justify-content: center;
+    padding: 6px 0;
+  }
+
+  .uc-svc-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .uc-svc {
+    padding: 14px 14px;
+    border-radius: 14px;
+  }
+
+  .uc-svc__title {
+    font-size: 15.5px;
+  }
+
+  .uc-svc__desc {
+    padding-left: 27px;
+    font-size: 13px;
+    line-height: 1.42;
+  }
+
+  .uc-sub {
+    font-size: 14.5px;
+  }
+
+  .uc-help__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .uc-tip {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+
+  .uc-tip__title {
+    font-size: 17.5px;
+  }
+
+  .uc-tip p {
+    font-size: 14.5px;
+  }
+
+  .uc-cta__box {
+    align-items: stretch;
+    flex-direction: column;
+    border-radius: 20px;
+  }
+
+  .uc-cta .btn.uc-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 359px) {
+  .uc-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+
+  .uc-facts li {
+    white-space: normal;
+    font-size: 12.5px;
+  }
+
+  .uc-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uc-opt--wide {
+    grid-column: auto;
+  }
+
+  .uc-quiz {
+    padding: 16px 13px 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .uc-callbar {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px 10px 16px;
+    border-radius: 18px;
+    background: rgba(20, 23, 26, 0.97);
+    color: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(140%);
+    transition: transform 0.22s ease, opacity 0.22s ease, visibility 0.22s;
+  }
+
+  .uc-callbar.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  body.cookie-open .uc-callbar {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(140%);
+  }
+
+  .uc-callbar__txt {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .uc-callbar__txt strong {
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .uc-callbar__txt span {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 11.5px;
+  }
+
+  .btn.uc-callbar__btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+
+  .btn.uc-callbar__btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .footer {
+    padding-bottom: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uc-result {
+    animation: none;
+  }
+
+  .uc-quiz__bar i,
+  .uc-opt,
+  .uc-opt svg,
+  .uc-svc,
+  .uc-svc__arrow,
+  .uc-result__mine svg,
+  .uc-callbar {
+    transition: none;
+  }
+}
