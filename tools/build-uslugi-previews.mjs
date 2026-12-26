@@ -326,7 +326,7 @@ const htmlA = `${pageHead({ variantCss: 'uslugi-a.css', typography: true })}
     <div class="container">
       <div class="ua-head">
         <p class="ua-title">Что случилось с&nbsp;машиной?</p>
-        <p class="ua-sub">${txt('Выберите ситуацию — покажем подходящие услуги. Если сомневаетесь, позвоните: диспетчер подберёт вариант.')}</p>
+        <p class="ua-sub">Выберите, что&nbsp;произошло, —&nbsp;покажем подходящие услуги.</p>
       </div>
       <div class="ua-sit-grid" role="group" aria-label="Что случилось с машиной">
 ${situationsHtml}

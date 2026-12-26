@@ -81,8 +81,10 @@ for (const v of ['uslugi-a', 'uslugi-c']) {
     item(!h.includes('ua-kicker'), 'uppercase kicker still present in A');
     item(!h.includes('ua-feature__kicker'), 'featured kicker still present in A');
     const cssA = fs.readFileSync(path.join(ROOT, '_astro', 'uslugi-a.css'), 'utf8');
-  item(h.includes(`<link rel="stylesheet" href="${BASE}/_astro/typography.css?v=1">`), 'typography.css link missing');
-  item((h.match(/typography\.css\?v=1/g) || []).length === 1, 'typography.css link should appear once');
+    item(h.includes('class="ua-sub">Выберите, что&nbsp;произошло, —&nbsp;покажем подходящие услуги.</p>'), 'situations subtitle missing');
+    item(!h.includes('Выберите ситуацию'), 'old subtitle copy still present');
+    item(h.includes(`<link rel="stylesheet" href="${BASE}/_astro/typography.css?v=1">`), 'typography.css link missing');
+    item((h.match(/typography\.css\?v=1/g) || []).length === 1, 'typography.css link should appear once');
     item(cssA.includes('.ua-svc:last-child:nth-child(odd)'), 'odd service span rule missing');
     item(cssA.includes('.ua-sit:last-child:nth-child(odd)'), 'odd situation span rule missing');
   } else {
