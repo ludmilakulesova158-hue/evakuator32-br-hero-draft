@@ -147,7 +147,7 @@
 
   /* Кольцо 24/7: оставляем в правом верхнем углу, компактнее */
   .hero .hero__ring {
-    top: 16px;
+    top: 24px;
     right: 12px;
     width: 64px;
     height: 64px;
