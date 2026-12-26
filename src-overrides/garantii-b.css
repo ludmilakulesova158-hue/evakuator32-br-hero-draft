@@ -21,6 +21,7 @@
     max-width: none;
     margin-bottom: 0;
     color: var(--ink);
+    text-wrap: wrap;
   }
 
   .guarantees .grid--4 {

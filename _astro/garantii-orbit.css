@@ -1,0 +1,297 @@
+/* ==========================================================================
+   Вариант C — «Орбита» (адаптация макета gar-a, только черновик garantii-orbit).
+   Тёмная графитовая полоса; слева H2 и декоративная орбита (SVG, aria-hidden),
+   справа — 4 строки-гарантии с круглыми контурными иконками.
+   Адаптировано под систему сайта: 12-колоночная сетка с gap 20px, H2 по шкале
+   сайта (22…32 px), статичные строки без ложного hover, иконки 28 px,
+   reduced-motion отключает анимации. Тексты и H2 не меняются; только CSS
+   плюс декоративный SVG .orbit (без текста).
+   ========================================================================== */
+
+.guarantees {
+  position: relative;
+  background: var(--graphite-900);
+  color: #fff;
+}
+
+.guarantees .section__title {
+  max-width: none;
+  margin: 0;
+  color: #fff;
+  text-wrap: wrap;
+}
+
+/* ---------- Декоративная орбита ---------- */
+.orbit {
+  width: clamp(120px, 11vw, 156px);
+  margin-top: 26px;
+}
+
+.orbit__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.orbit__spin {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: orbitSpin 46s linear infinite;
+}
+
+.orbit__ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.42);
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+}
+
+.orbit__inner {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.5px;
+}
+
+.orbit__node {
+  fill: var(--graphite-900);
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 2.4px;
+}
+
+.orbit__node--accent {
+  fill: var(--red);
+  stroke: var(--red);
+}
+
+.orbit__pulse {
+  fill: var(--red);
+  opacity: 0.24;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: orbitPulse 3.2s ease-in-out infinite;
+}
+
+.orbit__core {
+  fill: var(--red);
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitPulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.75);
+  }
+
+  60% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* ---------- Список из 4 строк (на базе существующей разметки .feature) ---------- */
+.guarantees .grid--4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+  row-gap: 0;
+  align-items: stretch;
+}
+
+.guarantees .grid--4 .feature:nth-child(n) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 0;
+  align-items: start;
+  grid-column: auto;
+  margin: 0;
+  padding: 13px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.guarantees .grid--4 .feature:nth-child(1) {
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.guarantees .grid--4 .feature:nth-child(4) {
+  padding-bottom: 13px;
+}
+
+.guarantees .grid--4 .feature + .feature {
+  border-left: 0;
+}
+
+.guarantees .grid--4 .feature + .feature::before,
+.guarantees .grid--4 .feature:nth-child(even)::before,
+.guarantees .grid--4 .feature:nth-child(n + 3)::after,
+.guarantees .grid--4 .feature:nth-child(3)::after {
+  display: none;
+}
+
+.guarantees .grid--4 .feature picture {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.guarantees .grid--4 .feature .feature__ico {
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  object-fit: contain;
+}
+
+.guarantees .grid--4 .feature .feature__t {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 1px 0 3px;
+  color: #fff;
+  font-size: clamp(18px, 1.45vw, 20px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.guarantees .grid--4 .feature .feature__d {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ---------- Широкий десктоп: 5 + 7 колонок, орбита под заголовком ---------- */
+@media (min-width: 1201px) {
+  .guarantees .container {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    align-items: center;
+  }
+
+  .guarantees .section__title {
+    grid-column: 1 / span 5;
+    grid-row: 1;
+  }
+
+  .guarantees .orbit {
+    grid-column: 1 / span 5;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .guarantees .grid--4 {
+    grid-column: 6 / span 7;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}
+
+/* ---------- Планшет и средние ширины: заголовок + орбита, список ниже ---------- */
+@media (max-width: 1200px) {
+  .guarantees .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 14px;
+    align-items: center;
+  }
+
+  .guarantees .section__title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .guarantees .orbit {
+    grid-column: 2;
+    grid-row: 1;
+    width: 88px;
+    margin-top: 0;
+  }
+
+  .guarantees .grid--4 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 18px;
+  }
+}
+
+/* ---------- Телефон: компактнее строки и орбита ---------- */
+@media (max-width: 640px) {
+  .guarantees .container {
+    column-gap: 12px;
+  }
+
+  .guarantees .orbit {
+    width: 72px;
+  }
+
+  .guarantees .grid--4 {
+    margin-top: 12px;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(n) {
+    grid-template-columns: 38px minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 11px 0;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(1) {
+    padding-top: 11px;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(4) {
+    padding-bottom: 11px;
+  }
+
+  .guarantees .grid--4 .feature picture {
+    width: 38px;
+    height: 38px;
+  }
+
+  .guarantees .grid--4 .feature .feature__ico {
+    width: 24px;
+    height: 24px;
+  }
+
+  .guarantees .grid--4 .feature .feature__t {
+    font-size: 17px;
+  }
+
+  .guarantees .grid--4 .feature .feature__d {
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit__spin,
+  .orbit__pulse {
+    animation: none;
+  }
+}

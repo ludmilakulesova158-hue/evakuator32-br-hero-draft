@@ -23,7 +23,21 @@ const UA = { 'user-agent': 'Mozilla/5.0 (garantii-preview-builder)' };
 const VARIANTS = [
   { key: 'a', dir: 'garantii-a', css: 'garantii-a.css', label: 'Графитовый щит' },
   { key: 'b', dir: 'garantii-b', css: 'garantii-b.css', label: 'Светлый формуляр' },
+  { key: 'c', dir: 'garantii-orbit', css: 'garantii-orbit.css', label: 'Орбита', injectOrbit: true },
 ];
+
+const ORBIT_HTML =
+  '<div class="orbit" aria-hidden="true">' +
+  '<svg class="orbit__svg" viewBox="0 0 240 240" focusable="false">' +
+  '<g class="orbit__spin"><circle class="orbit__ring" cx="120" cy="120" r="94"></circle></g>' +
+  '<circle class="orbit__inner" cx="120" cy="120" r="62"></circle>' +
+  '<circle class="orbit__node" cx="120" cy="26" r="7"></circle>' +
+  '<circle class="orbit__node orbit__node--accent" cx="214" cy="120" r="9"></circle>' +
+  '<circle class="orbit__node" cx="120" cy="214" r="7"></circle>' +
+  '<circle class="orbit__node" cx="26" cy="120" r="7"></circle>' +
+  '<circle class="orbit__pulse" cx="120" cy="120" r="14"></circle>' +
+  '<circle class="orbit__core" cx="120" cy="120" r="7"></circle>' +
+  '</svg></div>';
 
 function splitUrl(u) {
   const m = u.match(/^([^?#]*)(.*)$/);
@@ -36,7 +50,7 @@ function isAssetPath(p) {
   return /\.(css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|json|txt)$/i.test(p);
 }
 
-function patchHtml(html, cssFile) {
+function patchHtml(html, cssFile, variant = {}) {
   let out = html;
 
   // 1) srcset картинок: корневые пути -> BASE
@@ -103,6 +117,16 @@ function patchHtml(html, cssFile) {
   if (!out.includes('Гарантируем качественное обслуживание и&nbsp;безопасность перевозки')) {
     throw new Error('guarantees H2 changed/unexpected');
   }
+
+  // Вариант C: декоративная орбита после H2 (без текста, aria-hidden)
+  if (variant.injectOrbit) {
+    const secMarker = 'class="section section--soft section--left guarantees"';
+    const sIdx = out.indexOf(secMarker);
+    if (sIdx < 0) throw new Error('guarantees section marker not found for orbit');
+    const h2End = out.indexOf('</h2>', sIdx);
+    if (h2End < 0) throw new Error('guarantees H2 end not found for orbit');
+    out = out.slice(0, h2End + 5) + ' ' + ORBIT_HTML + out.slice(h2End + 5);
+  }
   return out;
 }
 
@@ -134,7 +158,7 @@ for (const v of VARIANTS) {
   fs.mkdirSync(path.dirname(dstCss), { recursive: true });
   fs.copyFileSync(srcCss, dstCss);
 
-  const html = patchHtml(liveHtml, v.css);
+  const html = patchHtml(liveHtml, v.css, v);
   const dir = path.join(ROOT, v.dir);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
