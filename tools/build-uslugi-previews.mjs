@@ -446,6 +446,7 @@ ${footer}
         apply(active === key ? null : key);
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         katalog.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        if (katalogTitle) katalogTitle.focus({ preventScroll: true });
       });
     });
     chip.addEventListener('click', function () {
