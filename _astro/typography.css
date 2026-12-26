@@ -375,37 +375,6 @@ main > section.section--left .section__lead {
   }
 }
 
-/* Техника: 4 + 4 + 4 колонки, на планшете 6 + 6, на телефоне 2 + 1 широкая + 2 */
-.tech-grid {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 20px;
-  row-gap: 20px;
-}
-
-.tech-grid .tech-card {
-  grid-column: span 4;
-  min-width: 0;
-}
-
-@media (max-width: 960px) {
-  .tech-grid .tech-card {
-    grid-column: span 6;
-  }
-}
-
-@media (max-width: 640px) {
-  .tech-grid .tech-card:nth-child(3) {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 359px) {
-  .tech-grid .tech-card__t {
-    padding: 12px 32px 0 12px;
-    font-size: 15px;
-  }
-}
-
 /* Отзывы: 8 + 4 колонки, карточки по 360 px (как 4 колонки) */
 @media (min-width: 981px) {
   .reviews__top .section__title {
