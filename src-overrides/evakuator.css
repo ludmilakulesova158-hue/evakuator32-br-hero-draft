@@ -302,15 +302,25 @@
 }
 
 .geo-map__lists {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   min-width: 0;
 }
 
-.geo-map__col + .geo-map__col {
-  margin-top: clamp(24px, 3vw, 36px);
+.geo-map__col {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--shadow-hard);
 }
 
 .geo-map__col h2 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
+  font-size: var(--type-h3, clamp(20px, 2.4vw, 24px));
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
 .geo-map__list {
@@ -320,46 +330,46 @@
   list-style: none;
 }
 
-.geo-map__list li {
-  border-bottom: 1px solid var(--line);
+.geo-map__list li + li {
+  border-top: 1px solid var(--line);
 }
 
 .geo-map__list a {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   min-height: 44px;
-  padding: 11px 0;
+  padding: 10px 0;
+  border-radius: 8px;
   color: var(--ink);
   text-decoration: none;
-  transition: color 0.15s;
+  transition: color 0.16s ease-out, background-color 0.16s ease-out;
 }
 
 .geo-map__list a > svg {
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
-  margin-top: 3px;
-  color: #aab2ba;
-  transition: color 0.15s, transform 0.15s;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--red);
+  transition: transform 0.16s ease-out;
 }
 
 .geo-map__text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
 }
 
 .geo-map__list h3 {
   margin: 0;
   color: inherit;
-  font-size: var(--type-h4, clamp(16px, 1.5vw, 18px));
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  transition: color 0.15s;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: normal;
+  transition: color 0.16s ease-out;
 }
 
 .geo-map__meta {
@@ -370,21 +380,31 @@
   line-height: 1.45;
 }
 
+.geo-map__list a:hover,
+.geo-map__list a:focus-visible {
+  background: var(--bg-soft);
+}
+
 .geo-map__list a:hover h3,
 .geo-map__list a:focus-visible h3 {
-  color: var(--red-700, #a51220);
+  color: var(--red);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .geo-map__list a:hover > svg,
 .geo-map__list a:focus-visible > svg {
-  color: var(--red-700, #a51220);
   transform: translateX(3px);
+}
+
+.geo-map__list a:active {
+  background: var(--bg-soft-2);
 }
 
 .geo-map__list a:focus-visible {
   outline: 2px solid var(--red);
-  outline-offset: 4px;
-  border-radius: 6px;
+  outline-offset: 2px;
 }
 
 .geo-map__list--cities {
@@ -546,9 +566,12 @@
     font-size: 13.5px;
   }
 
+  .geo-map__col {
+    padding: 18px 16px;
+  }
+
   .geo-map__list a {
-    padding: 10px 0;
-    gap: 10px;
+    gap: 8px;
   }
 
   .ev-help__block {
