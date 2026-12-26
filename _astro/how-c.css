@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Вариант C «Выездной чек-лист» — черновик how-c.
+   Белая секция; 4 белые карточки с рамкой и жёсткой тенью сайта, крупные
+   красные номера в бейджах и стрелки-связки между шагами. На планшете 2×2,
+   на телефоне — компактные карточки-строки. Тексты, H2, номера и разметка
+   не меняются; только CSS.
+   ========================================================================== */
+
+.how {
+  background: #fff;
+}
+
+.how .section__title {
+  margin-bottom: 30px;
+}
+
+.how .steps {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 0;
+  align-items: stretch;
+  border-top: 0;
+}
+
+.how .steps .step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 3;
+  margin: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-hard);
+}
+
+.how .steps .step:last-child {
+  padding: 22px;
+}
+
+.how .steps .step::before {
+  display: none;
+}
+
+/* Стрелка-связка в промежутке между карточками (десктоп) */
+.how .steps .step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 40px;
+  right: -13px;
+  z-index: 2;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--red);
+  border-right: 2px solid var(--red);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.how .steps .step__n {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 16px;
+  border-radius: 12px;
+  background: var(--red);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.how .steps .step .feature__t {
+  margin: 0 0 8px;
+  color: var(--graphite-900);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.how .steps .step .feature__d {
+  margin: 0;
+  max-width: none;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Планшет: 2×2 карточек без стрелок */
+@media (max-width: 960px) {
+  .how .section__title {
+    margin-bottom: 24px;
+  }
+
+  .how .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 20px;
+    align-items: stretch;
+  }
+
+  .how .steps .step {
+    grid-column: auto;
+    padding: 20px;
+  }
+
+  .how .steps .step:last-child {
+    padding: 20px;
+  }
+
+  .how .steps .step:not(:last-child)::after {
+    display: none;
+  }
+
+  .how .steps .step__n {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+
+  .how .steps .step .feature__t {
+    font-size: 18px;
+  }
+
+  .how .steps .step .feature__d {
+    max-width: none;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+}
+
+/* Телефон: компактные карточки-строки «номер слева — текст справа» */
+@media (max-width: 640px) {
+  .how .section__title {
+    margin-bottom: 20px;
+  }
+
+  .how .steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .how .steps .step,
+  .how .steps .step:last-child {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: start;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .how .steps .step__n {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border-radius: 11px;
+    font-size: 15px;
+  }
+
+  .how .steps .step .feature__t {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 0 3px;
+    font-size: 17px;
+  }
+
+  .how .steps .step .feature__d {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    max-width: none;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+}
