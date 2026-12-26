@@ -300,7 +300,8 @@
     grid-row: 2;
     width: 72px;
     margin-top: 12px;
-    justify-self: start;
+    margin-right: -5px;
+    justify-self: end;
   }
 
   .guarantees .grid--4 {
