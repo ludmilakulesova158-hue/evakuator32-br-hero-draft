@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Вариант B — «Светлый формуляр» (только для черновика garantii-b).
+   Светлая секция остаётся; на широком десктопе заголовок занимает 5 колонок
+   слева (по центру по вертикали), четыре гарантии — 2×2 белые карточки
+   справа (7 колонок). На 641–1200 px заголовок сверху на всю ширину, под ним
+   те же 2×2 карточки; на телефоне — компактные карточки-строки.
+   Тексты, H2, иконки и разметка не меняются; только CSS.
+   ========================================================================== */
+
+/* Широкий десктоп: асимметричная 12-колоночная композиция 5 + 7 */
+@media (min-width: 1201px) {
+  .guarantees .container {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    align-items: center;
+  }
+
+  .guarantees .section__title {
+    grid-column: 1 / span 5;
+    max-width: none;
+    margin-bottom: 0;
+    color: var(--ink);
+  }
+
+  .guarantees .grid--4 {
+    grid-column: 6 / span 7;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 20px;
+    align-items: stretch;
+  }
+
+  .guarantees .grid--4 .feature {
+    grid-column: auto;
+    position: relative;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: var(--shadow-hard);
+  }
+
+  .guarantees .grid--4 .feature:first-child,
+  .guarantees .grid--4 .feature:last-child {
+    padding: 22px;
+  }
+
+  .guarantees .grid--4 .feature + .feature {
+    border-left: 1px solid var(--line);
+  }
+
+  .guarantees .grid--4 .feature + .feature::before {
+    display: none;
+  }
+}
+
+/* Карточка-пункт: иконка на прохладной плашке, заголовок и текст */
+.guarantees .grid--4 .feature__ico {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 0 16px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--blue-050);
+  object-fit: contain;
+  box-sizing: border-box;
+}
+
+.guarantees .grid--4 .feature__t {
+  margin: 0 0 8px;
+  color: var(--graphite-900);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.guarantees .grid--4 .feature__d {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Средние и планшетные ширины: заголовок сверху, ниже 2×2 белые карточки */
+@media (min-width: 641px) and (max-width: 1200px) {
+  .guarantees .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 20px;
+    align-items: stretch;
+  }
+
+  .guarantees .grid--4 .feature,
+  .guarantees .grid--4 .feature:nth-child(n) {
+    grid-column: auto;
+    position: relative;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: var(--shadow-hard);
+  }
+
+  .guarantees .grid--4 .feature:nth-child(even)::before,
+  .guarantees .grid--4 .feature + .feature::before,
+  .guarantees .grid--4 .feature:nth-child(n + 3)::after {
+    display: none;
+  }
+}
+
+/* Телефон: компактные карточки-строки «иконка слева — текст справа» */
+@media (max-width: 640px) {
+  .guarantees .grid--4 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(n),
+  .guarantees .grid--4 .feature:nth-child(1),
+  .guarantees .grid--4 .feature:nth-child(4) {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--shadow-hard);
+  }
+
+  .guarantees .grid--4 .feature picture {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .guarantees .grid--4 .feature__ico {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 10px;
+  }
+
+  .guarantees .grid--4 .feature__t {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 0 4px;
+    font-size: 16px;
+  }
+
+  .guarantees .grid--4 .feature__d {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+}

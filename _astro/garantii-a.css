@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Вариант A — «Графитовый щит» (только для черновика garantii-a).
+   Блок «Гарантируем качественное обслуживание и безопасность перевозки»:
+   тёмная графитовая полоса между белыми секциями, 4 открытые колонки
+   с тонкими светлыми линиями, красные иконки на светлых плашках.
+   Тексты, H2, иконки и разметка не меняются; только CSS.
+   ========================================================================== */
+
+.guarantees {
+  position: relative;
+  background: var(--graphite-900);
+  color: #fff;
+  isolation: isolate;
+}
+
+.guarantees .section__title {
+  max-width: 820px;
+  margin-bottom: 30px;
+  color: #fff;
+}
+
+/* Короткая красная черта над заголовком — тот же акцент, что у CTA */
+.guarantees .section__title::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin: 0 0 18px;
+  border-radius: 999px;
+  background: var(--red);
+}
+
+/* Десктоп: один ряд из 4 колонок по 3 направляющие */
+@media (min-width: 961px) {
+  .guarantees .grid--4 {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .guarantees .grid--4 .feature {
+    padding: 26px 0 2px;
+  }
+
+  .guarantees .grid--4 .feature + .feature::before {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+/* Иконка на светлой плашке: красный контур читается на графите */
+.guarantees .grid--4 .feature__ico {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 0 0 18px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #f5f6f8;
+  object-fit: contain;
+  box-sizing: border-box;
+}
+
+.guarantees .grid--4 .feature__t {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.guarantees .grid--4 .feature__d {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Планшет: 2×2, линии между колонками и рядами */
+@media (min-width: 641px) and (max-width: 960px) {
+  .guarantees .grid--4 {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .guarantees .grid--4 .feature {
+    padding: 24px 0;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(-n + 2) {
+    padding-top: 26px;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(n + 3) {
+    padding-bottom: 26px;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(even)::before {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .guarantees .grid--4 .feature:nth-child(n + 3)::after {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+/* Телефон: строки «иконка слева — текст справа» на тёмном фоне */
+@media (max-width: 640px) {
+  .guarantees .section__title {
+    margin-bottom: 24px;
+  }
+
+  .guarantees .section__title::before {
+    margin-bottom: 14px;
+  }
+
+  .guarantees .grid--4 {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .guarantees .grid--4 .feature:nth-child(n) {
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 18px 0;
+    border-top-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .guarantees .grid--4 .feature:nth-child(1) {
+    padding-top: 22px;
+    border-top: 0;
+  }
+
+  .guarantees .grid--4 .feature:nth-child(4) {
+    padding-bottom: 0;
+  }
+
+  .guarantees .grid--4 .feature__ico {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .guarantees .grid--4 .feature__t {
+    margin: 0 0 4px;
+    font-size: 16px;
+  }
+
+  .guarantees .grid--4 .feature__d {
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+}
