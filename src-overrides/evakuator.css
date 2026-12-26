@@ -44,9 +44,13 @@
 .ev-hero .container {
   position: relative;
   z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px;
 }
 
 .ev-crumbs {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -77,10 +81,15 @@
 }
 
 .ev-hero__content {
-  max-width: 780px;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px;
+  max-width: none;
 }
 
 .ev-hero h1 {
+  grid-column: 1 / span 9;
   margin: 0 0 18px;
   color: #fff;
   font-size: clamp(30px, 4.6vw, 52px);
@@ -91,7 +100,8 @@
 }
 
 .ev-hero__lead {
-  max-width: 640px;
+  grid-column: 1 / span 7;
+  max-width: none;
   margin: 0 0 26px;
   color: #fff;
   font-size: clamp(15px, 1.6vw, 18px);
@@ -100,6 +110,7 @@
 }
 
 .ev-hero__actions {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -145,12 +156,13 @@
 
 .geo-map {
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(28px, 3.4vw, 48px);
+  column-gap: 20px;
 }
 
 .geo-map__canvas {
+  grid-column: span 6;
   position: sticky;
   top: 88px;
   min-width: 0;
@@ -302,6 +314,7 @@
 }
 
 .geo-map__lists {
+  grid-column: span 6;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -421,12 +434,14 @@
 
 .ev-help__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: start;
   gap: 20px;
 }
 
 .ev-help__block {
+  grid-column: span 6;
+  min-width: 0;
   padding: 26px 26px 24px;
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -463,14 +478,16 @@
 }
 
 .ev-cta__row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
-  justify-content: space-between;
-  gap: 20px 32px;
+  column-gap: 20px;
+  row-gap: 18px;
 }
 
 .ev-cta__title {
+  grid-column: 1 / span 8;
+  min-width: 0;
   margin: 0;
   color: #fff;
   font-size: var(--type-h2, clamp(22px, 3.4vw, 32px));
@@ -480,6 +497,8 @@
 }
 
 .btn.ev-cta__btn {
+  grid-column: 9 / -1;
+  justify-self: end;
   font-size: 16px;
 }
 
@@ -496,10 +515,12 @@
 /* ---------- Адаптив ---------- */
 @media (max-width: 960px) {
   .ev-hero h1 {
+    grid-column: 1 / -1;
     font-size: clamp(30px, 4.4vw, 34px);
   }
 
   .ev-hero__lead {
+    grid-column: 1 / -1;
     font-size: 16px;
     line-height: 1.45;
   }
@@ -510,23 +531,23 @@
 }
 
 @media (max-width: 900px) {
-  .geo-map {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
-  }
-
   .geo-map__canvas {
+    grid-column: 1 / -1;
     position: relative;
     top: auto;
     width: 100%;
-    max-width: 520px;
-    margin-inline: auto;
+    max-width: none;
+    margin: 0;
+  }
+
+  .geo-map__lists {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 820px) {
-  .ev-help__grid {
-    grid-template-columns: minmax(0, 1fr);
+  .ev-help__block {
+    grid-column: 1 / -1;
   }
 }
 
@@ -584,9 +605,16 @@
   }
 
   .ev-cta__row {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 18px;
+    row-gap: 18px;
+  }
+
+  .ev-cta__title,
+  .btn.ev-cta__btn {
+    grid-column: 1 / -1;
+  }
+
+  .btn.ev-cta__btn {
+    justify-self: stretch;
   }
 
   .ev-cta .btn {
@@ -607,9 +635,9 @@
 @media (max-width: 767px) {
   .ev-callbar {
     position: fixed;
-    right: 12px;
+    right: 20px;
     bottom: max(12px, env(safe-area-inset-bottom));
-    left: 12px;
+    left: 20px;
     z-index: 35;
     display: flex;
     align-items: center;
@@ -669,6 +697,36 @@
 
   .footer {
     padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 359px) {
+  .ev-callbar {
+    right: 14px;
+    left: 14px;
+  }
+}
+
+/* ---------- Направляющие шапки: правый край кнопок = правый край контента ----------
+   Как на /ceny/ и главной: уплотняем только промежутки строки шапки, чтобы
+   кнопка «Заказать звонок» не выходила за контейнер. */
+@media (min-width: 961px) and (max-width: 1200px) {
+  .topbar__row {
+    gap: 6px;
+  }
+
+  .topbar__nav {
+    gap: 6px;
+  }
+}
+
+@media (min-width: 1201px) {
+  .topbar__row {
+    gap: 10px;
+  }
+
+  .topbar__nav {
+    gap: 10px;
   }
 }
 
