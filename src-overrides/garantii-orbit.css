@@ -299,7 +299,7 @@
     grid-column: 1;
     grid-row: 2;
     width: 72px;
-    margin-top: 12px;
+    margin-top: 0;
     margin-right: -5px;
     justify-self: end;
   }

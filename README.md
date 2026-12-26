@@ -304,3 +304,9 @@ node tools/check-draft.mjs    # проверяет ссылки/ассеты и 
 - Загружен `/_astro/garantii-orbit.css` (7 060 байт, SHA-256 `9EE543A72FBFF672AE48F02D9D75C555199D9A0B65C6D8A118ACB9A075971102`); в HTML добавлена одна строка `<link rel="stylesheet" href="/_astro/garantii-orbit.css?v=9ee543a7">` перед `</head>`. HTML: 101 684 → 102 455 байт, SHA-256 `BDFE17D2ADD07320E2B510DADD6001C124B5FEBC95C9A9E9C299CC9C52C0EF09`.
 - title, description, canonical, robots, OG/Twitter, JSON-LD и Метрика (`loadYm();` ×1) совпали с предыдущим боевым HTML; на живом сайте 1440 секция гарантий 439 px (фон `#14171a`), 3 пункта, орбита с 4 голубыми точками, секция «Как мы работаем» 470 px, `scrollWidth = clientWidth`; на 390 секция 522 px, H2 в 3 строки, орбита справа под заголовком (правый узел по направляющей x=370), `scrollWidth = 390`.
 - Заливка через Timeweb File Manager: сначала `garantii-orbit.css` в `public_html/_astro/`, затем `index.html` в `public_html/`.
+
+### Мобильный отступ орбиты уменьшен (26.12.2026)
+
+- В `@media (max-width:480px)` для `.guarantees .orbit` поставлено `margin-top: 0` вместо `12px`: видимый зазор от заголовка до орбиты уменьшился с 17 до 5 px, высота секции на 390 — с 522 до 510 px (и на 360/320 тоже −12 px); орбита осталась справа.
+- CSS `_astro/garantii-orbit.css` — 7 057 байт, SHA-256 `8CBC5D420B9D5A3096145F658BB35D57F558C35F4EBD86CAE86B727E7B5E0538`. Боевой `index.html` — 102 455 байт, SHA-256 `A608EE576FB8495CED36DEF3F47CE32F15AB2AD0F5B6A39A22CDF5997ECCAA28`: заменена только версия ссылки `garantii-orbit.css?v=9ee543a7` → `?v=8cbc5d42`; title, description, canonical, robots, OG/Twitter, JSON-LD, Метрика и `how-a.css` не менялись. Черновик `garantii-orbit/index.html` — SHA-256 `FC610E1F249A7F277951468FEFE037ED684EBA82323221A8F04882B2CD150BC9`.
+- На живом 390: секция 510 px, зазор 5 px, `scrollWidth = 390`; на 1440 без изменений.
