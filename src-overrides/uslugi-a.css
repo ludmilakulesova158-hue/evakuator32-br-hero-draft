@@ -1130,3 +1130,36 @@
     gap: 10px;
   }
 }
+
+/* ---------- Телефон: карточки «Что случилось с машиной?» в одну колонку ---------- */
+@media (max-width: 640px) {
+  .ua-sit-grid {
+    row-gap: 10px;
+  }
+
+  .ua-sit,
+  .ua-sit:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 16px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .ua-sit__ico {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+
+  .ua-sit__ico svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ua-sit__arrow {
+    display: block;
+  }
+}
