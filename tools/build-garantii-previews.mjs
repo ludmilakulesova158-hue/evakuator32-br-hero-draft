@@ -23,7 +23,7 @@ const UA = { 'user-agent': 'Mozilla/5.0 (garantii-preview-builder)' };
 const VARIANTS = [
   { key: 'a', dir: 'garantii-a', css: 'garantii-a.css', label: 'Графитовый щит' },
   { key: 'b', dir: 'garantii-b', css: 'garantii-b.css', label: 'Светлый формуляр' },
-  { key: 'c', dir: 'garantii-orbit', css: 'garantii-orbit.css', label: 'Орбита', injectOrbit: true },
+  { key: 'c', dir: 'garantii-orbit', css: 'garantii-orbit.css', label: 'Орбита — 3 пункта', orbitThree: true },
 ];
 
 const ORBIT_HTML =
@@ -38,6 +38,45 @@ const ORBIT_HTML =
   '<circle class="orbit__pulse" cx="120" cy="120" r="14"></circle>' +
   '<circle class="orbit__core" cx="120" cy="120" r="7"></circle>' +
   '</svg></div>';
+
+const ICON_ATTRS = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"';
+const ICONS_ORBIT = {
+  direct:
+    `<svg ${ICON_ATTRS}><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"></path></svg>`,
+  pay:
+    `<svg ${ICON_ATTRS}><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect><path d="M2.5 10h19"></path><path d="M6.5 15h4"></path></svg>`,
+  weight:
+    `<svg ${ICON_ATTRS}><path d="M7 20h10l2-10H5l2 10Z"></path><circle cx="12" cy="6.5" r="3"></circle></svg>`,
+};
+
+const ORBIT_FEATURES = [
+  {
+    icon: ICONS_ORBIT.direct,
+    title: 'Без&nbsp;посредников',
+    text: 'Работаем напрямую: заявку принимает и&nbsp;выполняет наша служба.',
+  },
+  {
+    icon: ICONS_ORBIT.pay,
+    title: 'Удобная оплата',
+    text: 'Наличными или&nbsp;банковской картой&nbsp;—&nbsp;как&nbsp;вам удобнее.',
+  },
+  {
+    icon: ICONS_ORBIT.weight,
+    title: 'Грузоподъёмность',
+    text: 'До&nbsp;3,5 тонн: легковые авто, кроссоверы, микроавтобусы и&nbsp;небольшая спецтехника.',
+  },
+];
+
+const GUARANTEES_ORBIT_HTML =
+  '<section class="section section--soft section--left guarantees"> <div class="container"> ' +
+  '<h2 class="section__title">Гарантируем качественное обслуживание и&nbsp;безопасность перевозки</h2> ' +
+  ORBIT_HTML +
+  ' <div class="grid grid--4"> ' +
+  ORBIT_FEATURES.map(
+    (f) =>
+      `<div class="feature"> <span class="feature__icon" aria-hidden="true">${f.icon}</span> <div class="feature__t">${f.title}</div> <p class="feature__d">${f.text}</p> </div>`,
+  ).join(' ') +
+  ' </div> </div> </section>';
 
 function splitUrl(u) {
   const m = u.match(/^([^?#]*)(.*)$/);
@@ -118,14 +157,31 @@ function patchHtml(html, cssFile, variant = {}) {
     throw new Error('guarantees H2 changed/unexpected');
   }
 
-  // Вариант C: декоративная орбита после H2 (без текста, aria-hidden)
-  if (variant.injectOrbit) {
-    const secMarker = 'class="section section--soft section--left guarantees"';
-    const sIdx = out.indexOf(secMarker);
-    if (sIdx < 0) throw new Error('guarantees section marker not found for orbit');
-    const h2End = out.indexOf('</h2>', sIdx);
-    if (h2End < 0) throw new Error('guarantees H2 end not found for orbit');
-    out = out.slice(0, h2End + 5) + ' ' + ORBIT_HTML + out.slice(h2End + 5);
+  // Вариант C: новая суть блока (3 пункта + орбита) и убираем «до 3,5 тонн» с первого экрана
+  if (variant.orbitThree) {
+    // 1) hero: убираем только видимую фразу «до 3,5 тонн» из подзаголовка
+    const heroSubMatch = /<div class="hero__sub">[\s\S]*?<\/div>/.exec(out);
+    if (!heroSubMatch) throw new Error('hero__sub not found');
+    const heroSubOld = heroSubMatch[0];
+    const heroPhrase = ' <span class="nb">до&nbsp;3,5</span> тонн';
+    if (!heroSubOld.includes(heroPhrase)) throw new Error('hero capacity phrase not found');
+    const heroSubNew = heroSubOld.replace(heroPhrase, '');
+    out = out.replace(heroSubOld, () => heroSubNew);
+
+    // 2) блок гарантий: 3 новых пункта, H2 и орбита
+    const sStart = out.indexOf('<section class="section section--soft section--left guarantees">');
+    if (sStart < 0) throw new Error('guarantees section start not found for orbit');
+    const sEnd = out.indexOf('</section>', sStart) + '</section>'.length;
+    if (sEnd <= sStart) throw new Error('guarantees section end not found for orbit');
+    out = out.slice(0, sStart) + GUARANTEES_ORBIT_HTML + out.slice(sEnd);
+
+    const newFeats = (out.match(/<div class="feature">/g) || []).length;
+    if (newFeats !== 3) throw new Error('orbit feature count: ' + newFeats);
+    if (!out.includes('Без&nbsp;посредников') || !out.includes('Удобная оплата') || !out.includes('Грузоподъёмность')) {
+      throw new Error('orbit feature titles missing');
+    }
+    if (!out.includes('<div class="orbit" aria-hidden="true">')) throw new Error('orbit svg missing');
+    if (out.includes('до&nbsp;3,5</span> тонн')) throw new Error('hero capacity phrase still present');
   }
   return out;
 }
