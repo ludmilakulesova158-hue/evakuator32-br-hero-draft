@@ -48,6 +48,11 @@
   stroke-dasharray: 2 10;
 }
 
+/* Голубые точки на вращающейся орбите: вторичный штрих, красный — главный акцент */
+.orbit__dot {
+  fill: #b7dbe8;
+}
+
 .orbit__inner {
   fill: none;
   stroke: rgba(255, 255, 255, 0.14);

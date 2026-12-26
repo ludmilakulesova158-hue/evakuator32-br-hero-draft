@@ -29,7 +29,13 @@ const VARIANTS = [
 const ORBIT_HTML =
   '<div class="orbit" aria-hidden="true">' +
   '<svg class="orbit__svg" viewBox="0 0 240 240" focusable="false">' +
-  '<g class="orbit__spin"><circle class="orbit__ring" cx="120" cy="120" r="94"></circle></g>' +
+  '<g class="orbit__spin">' +
+  '<circle class="orbit__ring" cx="120" cy="120" r="94"></circle>' +
+  '<circle class="orbit__dot" cx="186.47" cy="186.47" r="3"></circle>' +
+  '<circle class="orbit__dot" cx="53.53" cy="186.47" r="3"></circle>' +
+  '<circle class="orbit__dot" cx="53.53" cy="53.53" r="3"></circle>' +
+  '<circle class="orbit__dot" cx="186.47" cy="53.53" r="3"></circle>' +
+  '</g>' +
   '<circle class="orbit__inner" cx="120" cy="120" r="62"></circle>' +
   '<circle class="orbit__node" cx="120" cy="26" r="7"></circle>' +
   '<circle class="orbit__node orbit__node--accent" cx="214" cy="120" r="9"></circle>' +
