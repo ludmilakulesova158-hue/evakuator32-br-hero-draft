@@ -193,7 +193,9 @@
 }
 
 .cn-price-table thead th {
-  padding: 0 0 10px;
+  /* Высота шапки = строке H2 «Дополнительные услуги» (font-size × 1.18) + её отступ 8px:
+     тёмные линии под шапками обеих карточек оказываются на одной высоте. */
+  padding: calc(var(--type-h3, clamp(20px, 2.4vw, 24px)) * 1.18 - 18.875px) 0 10px;
   border-bottom: 1px solid var(--ink);
   color: var(--muted);
   font-size: 12.5px;
