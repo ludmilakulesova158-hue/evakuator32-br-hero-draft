@@ -282,6 +282,34 @@
   }
 }
 
+/* Узкие телефоны: орбита уходит под заголовок, чтобы H2 не сжимался в 5 строк */
+@media (max-width: 480px) {
+  .guarantees .container {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    align-items: start;
+  }
+
+  .guarantees .section__title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .guarantees .orbit {
+    grid-column: 1;
+    grid-row: 2;
+    width: 72px;
+    margin-top: 12px;
+    justify-self: start;
+  }
+
+  .guarantees .grid--4 {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .orbit__spin,
   .orbit__pulse {
