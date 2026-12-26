@@ -13,6 +13,7 @@
   /* Десктоп: пункты и факты одним кеглем 18 px; факты — сетка 2×2, иначе 4 строки не влезают в 600 px */
   .hero .hero__sub {
     max-width: 600px;
+    color: #fff;
     font-size: 18px;
     line-height: 1.5;
     font-weight: 400;
@@ -92,7 +93,7 @@
     max-width: none;
     margin: 0 0 18px;
     padding: 0 20px;
-    color: rgba(255, 255, 255, 0.95);
+    color: #fff;
     font-size: 16px;
     line-height: 1.45;
     font-weight: 400;

@@ -296,7 +296,7 @@ function patchHtml(html) {
   if (!out.includes('</head>')) throw new Error('</head> not found');
   out = out.replace(
     '</head>',
-    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=6">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/geo.css?v=2">\n  <link rel="stylesheet" href="${BASE}/_astro/guarantees.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/how.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/reviews.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/cta.css?v=1">\n</head>`,
+    `  <link rel="stylesheet" href="${BASE}/_astro/hero-mobile.css?v=7">\n  <link rel="stylesheet" href="${BASE}/_astro/prices.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/geo.css?v=2">\n  <link rel="stylesheet" href="${BASE}/_astro/guarantees.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/how.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/reviews.css?v=1">\n  <link rel="stylesheet" href="${BASE}/_astro/cta.css?v=1">\n</head>`,
   );
 
   out = out.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Draft preview of evakuator32-br.ru homepage: mobile hero + prices + geo links overrides. noindex; Metrika and lead sending disabled. -->');
@@ -394,7 +394,7 @@ async function main() {
     base: BASE,
     noindex: html.includes('<meta name="robots" content="noindex, nofollow">'),
     metrikaCallDisabled: html.includes('/* draft: Metrika disabled */'),
-    hasCssLink: html.includes(`${BASE}/_astro/hero-mobile.css?v=6`),
+    hasCssLink: html.includes(`${BASE}/_astro/hero-mobile.css?v=7`),
     hasPricesCssLink: html.includes(`${BASE}/_astro/prices.css?v=1`),
     hasGeoCssLink: html.includes(`${BASE}/_astro/geo.css?v=2`),
     hasGuaranteesCssLink: html.includes(`${BASE}/_astro/guarantees.css?v=1`),
