@@ -670,9 +670,9 @@
 @media (max-width: 767px) {
   .cn-callbar {
     position: fixed;
-    right: 12px;
+    right: 20px;
     bottom: max(12px, env(safe-area-inset-bottom));
-    left: 12px;
+    left: 20px;
     z-index: 35;
     display: flex;
     align-items: center;
@@ -910,6 +910,36 @@
 
   .cn-price-table tbody td:nth-child(2) {
     font-size: 19px;
+  }
+}
+
+@media (max-width: 359px) {
+  .cn-callbar {
+    right: 14px;
+    left: 14px;
+  }
+}
+
+/* ---------- Направляющие шапки: правый край кнопок = правый край контента ----------
+   На /ceny/ уплотняем только промежутки, чтобы строка шапки не выходила за
+   контейнер (на 1280–1920 уходила вправо на 27 px, на 961–1200 — до 65 px). */
+@media (min-width: 961px) and (max-width: 1200px) {
+  .topbar__row {
+    gap: 6px;
+  }
+
+  .topbar__nav {
+    gap: 6px;
+  }
+}
+
+@media (min-width: 1201px) {
+  .topbar__row {
+    gap: 10px;
+  }
+
+  .topbar__nav {
+    gap: 10px;
   }
 }
 
