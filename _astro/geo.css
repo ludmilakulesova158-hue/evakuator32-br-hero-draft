@@ -20,13 +20,14 @@
 }
 
 .geo .geo-card h3 {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 /* ---------- Список ссылок ---------- */
 .geo-list {
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--ink);
   list-style: none;
 }
 
@@ -39,11 +40,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   min-height: 44px;
   padding: 10px 0;
   border-radius: 8px;
-  color: var(--graphite-900);
+  color: var(--ink);
   font-size: 16px;
   font-weight: 600;
   line-height: 1.35;
@@ -67,6 +68,7 @@
   color: var(--red);
   background: var(--bg-soft);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
@@ -80,6 +82,7 @@
   color: var(--red);
   background: var(--bg-soft);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
@@ -119,6 +122,10 @@
 
   .geo .geo-card {
     padding: 18px 16px;
+  }
+
+  .geo-list a {
+    gap: 8px;
   }
 }
 
