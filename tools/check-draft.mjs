@@ -56,6 +56,8 @@ const checks = {
   h1_count_1: (html.match(/<h1\b/g) || []).length === 1,
   has_scrim: html.includes('<div class="hero-scrim-m" aria-hidden="true"></div>'),
   h1_text_same: html.includes('<h1>Вызвать эвакуатор <span class="nb">в Брянске</span> <span class="nb">и области</span></h1>'),
+  hero_copy: (() => { const i = html.indexOf('<section class="hero"'); const s = html.slice(i, html.indexOf('</section>', i)); return i > 0 && s.includes('Эвакуация автомобилей, мототехники <span class="nb">и другой техники</span> <span class="nb">до 3,5</span> тонн.') && s.includes('Платформа <span class="nb">с лебёдкой</span> <span class="nb">и&nbsp;аккуратная&nbsp;погрузка.</span>') && !s.includes('которую называем') && (s.match(/<li\b/g) || []).length === 4 && s.includes('Круглосуточно 24/7') && !s.includes('До 3,5 тонн'); })(),
+  hero_css_sizes: (() => { const c = fs.readFileSync(path.join(ROOT, '_astro/hero-mobile.css'), 'utf8'); return c.includes('@media (min-width: 961px)') && c.includes('grid-template-columns: repeat(2, minmax(0, 1fr))') && c.includes('grid-template-columns: minmax(0, 1fr)') && c.includes('font-size: 18px') && c.includes('font-size: 16px') && c.includes('width: 18px') && c.includes('width: 20px'); })(),
   jsonld_present: html.includes('application/ld+json'),
   canonical_prod: html.includes('<link rel="canonical" href="https://evakuator32-br.ru/">'),
   tel_links_kept: html.includes('href="tel:+79679705350"'),
