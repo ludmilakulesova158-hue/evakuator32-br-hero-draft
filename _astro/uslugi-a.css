@@ -246,6 +246,7 @@
   border: 1px solid var(--line);
   border-radius: 16px;
   background: #fff;
+  box-shadow: var(--shadow-hard);
   color: var(--ink);
   font: inherit;
   font-size: 15px;
@@ -278,13 +279,13 @@
   width: 18px;
   height: 18px;
   margin-left: auto;
-  color: #aab2ba;
+  color: var(--red);
   transition: color 0.16s, transform 0.16s;
 }
 
 .ua-sit:hover {
   border-color: #c7d0d8;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-hard);
   transform: translateY(-2px);
 }
 
@@ -296,7 +297,7 @@
 .ua-sit.is-active {
   border-color: var(--red);
   background: #fff8f8;
-  box-shadow: 0 0 0 1px var(--red) inset;
+  box-shadow: var(--shadow-hard), inset 0 0 0 1px var(--red);
 }
 
 .ua-sit.is-active .ua-sit__ico {
