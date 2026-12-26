@@ -297,3 +297,10 @@ node tools/check-draft.mjs    # проверяет ссылки/ассеты и 
 - HTML: 101 622 → 101 684 байта, SHA-256 `9FCBB1CAD7B522AB7D650740130762D89900A9D0D69537BD16D352D155841349`; проверено, что кроме добавленной строки `<link>` в HTML ничего не изменилось: title, description, canonical, robots (`index, follow`), OG/Twitter, JSON-LD, Метрика (`loadYm();` ×1 в коде) и все тексты/ссылки совпали с исходным живым HTML.
 - Живой ответ 200; CSS отдаётся 200 с тем же хэшем; на живом сайте 1440: секция 470 px, 4 круга 56 px, шаги 152 px, `scrollWidth = clientWidth`; 390: секция 486 px, круги 44 px, шаги 96/96/96/72 px, `scrollWidth = 390`.
 - Заливка через Timeweb File Manager: сначала `how-a.css` в `public_html/_astro/`, затем `index.html` в `public_html/`. Черновые `how-b/` и `how-c/` остались только на GitHub Pages.
+
+### Блок «Гарантируем…» («Орбита», 3 пункта) и правка hero перенесены на боевую главную (26.12.2026)
+
+- На боевой `index.html` перенесён блок `.guarantees` из черновика `garantii-orbit`: графитовая секция с орбитой (4 голубые точки, красные акцент и пульс), H2 прежний, 3 пункта: «Без посредников», «Удобная оплата», «Грузоподъёмность» с SVG-иконками. В hero убрана видимая фраза «до 3,5 тонн». `how-a.css` сохранён.
+- Загружен `/_astro/garantii-orbit.css` (7 060 байт, SHA-256 `9EE543A72FBFF672AE48F02D9D75C555199D9A0B65C6D8A118ACB9A075971102`); в HTML добавлена одна строка `<link rel="stylesheet" href="/_astro/garantii-orbit.css?v=9ee543a7">` перед `</head>`. HTML: 101 684 → 102 455 байт, SHA-256 `BDFE17D2ADD07320E2B510DADD6001C124B5FEBC95C9A9E9C299CC9C52C0EF09`.
+- title, description, canonical, robots, OG/Twitter, JSON-LD и Метрика (`loadYm();` ×1) совпали с предыдущим боевым HTML; на живом сайте 1440 секция гарантий 439 px (фон `#14171a`), 3 пункта, орбита с 4 голубыми точками, секция «Как мы работаем» 470 px, `scrollWidth = clientWidth`; на 390 секция 522 px, H2 в 3 строки, орбита справа под заголовком (правый узел по направляющей x=370), `scrollWidth = 390`.
+- Заливка через Timeweb File Manager: сначала `garantii-orbit.css` в `public_html/_astro/`, затем `index.html` в `public_html/`.
