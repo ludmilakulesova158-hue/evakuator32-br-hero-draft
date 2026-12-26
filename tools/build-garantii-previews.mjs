@@ -89,7 +89,7 @@ function isAssetPath(p) {
   return /\.(css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|json|txt)$/i.test(p);
 }
 
-function patchHtml(html, cssFile, variant = {}) {
+function patchHtml(html, cssFile, variant = {}, cssVersion = '') {
   let out = html;
 
   // 1) srcset картинок: корневые пути -> BASE
@@ -144,9 +144,10 @@ function patchHtml(html, cssFile, variant = {}) {
     '(function(){window.fetch=function(){return Promise.reject(new Error("черновик — отправка отключена"));};const ENDPOINT = "/api/lead.php";',
   );
 
-  // 6) CSS варианта — последним в head
+  // 6) CSS варианта — последним в head (query по хэшу CSS, чтобы не залипал кэш)
   if (!out.includes('</head>')) throw new Error('</head> not found');
-  out = out.replace('</head>', `  <link rel="stylesheet" href="${BASE}/_astro/${cssFile}">\n</head>`);
+  const cssQuery = cssVersion ? `?v=${cssVersion}` : '';
+  out = out.replace('</head>', `  <link rel="stylesheet" href="${BASE}/_astro/${cssFile}${cssQuery}">\n</head>`);
 
   // Проверки структуры блока
   const sec = (out.match(/class="section section--soft section--left guarantees"/g) || []).length;
@@ -213,8 +214,9 @@ for (const v of VARIANTS) {
   const dstCss = path.join(ROOT, '_astro', v.css);
   fs.mkdirSync(path.dirname(dstCss), { recursive: true });
   fs.copyFileSync(srcCss, dstCss);
+  const cssVersion = crypto.createHash('sha256').update(fs.readFileSync(srcCss)).digest('hex').slice(0, 8);
 
-  const html = patchHtml(liveHtml, v.css, v);
+  const html = patchHtml(liveHtml, v.css, v, cssVersion);
   const dir = path.join(ROOT, v.dir);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
