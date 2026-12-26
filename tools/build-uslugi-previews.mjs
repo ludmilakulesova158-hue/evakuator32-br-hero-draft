@@ -183,7 +183,7 @@ const cookieScript = `<script>(function(){var KEY='cookie-consent';var b=documen
 const baseCssFile = fs.readdirSync(path.join(ROOT, '_astro')).find((f) => /^BaseLayout\..*\.css$/.test(f));
 if (!baseCssFile) throw new Error('BaseLayout css not found');
 
-function pageHead({ variantCss }) {
+function pageHead({ variantCss, typography = false }) {
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -206,7 +206,7 @@ function pageHead({ variantCss }) {
 <link rel="stylesheet" href="${BASE}/_astro/${baseCssFile}">
 <link rel="stylesheet" href="${BASE}/_astro/mobile-header.css?v=1">
 <link rel="stylesheet" href="${BASE}/_astro/${variantCss}?v=1">
-</head>`;
+${typography ? `<link rel="stylesheet" href="${BASE}/_astro/typography.css?v=1">\n` : ''}</head>`;
 }
 
 const crumbs = (darkClass) => `<nav class="crumbs ${darkClass}" aria-label="Хлебные крошки">
@@ -293,7 +293,7 @@ ${i === 1 ? `            <div class="ua-params" aria-hidden="true"><span>Мас�
 const filterMapJson = JSON.stringify(Object.fromEntries(A_SITUATIONS.map((s) => [s.key, s.slugs])));
 const filterLabelsJson = JSON.stringify(Object.fromEntries(A_SITUATIONS.map((s) => [s.key, txt(s.label).replace(/&nbsp;/g, '\u00a0')])));
 
-const htmlA = `${pageHead({ variantCss: 'uslugi-a.css' })}
+const htmlA = `${pageHead({ variantCss: 'uslugi-a.css', typography: true })}
 <body data-phone="+7 967 970 53 50">
   <a class="skip-link" href="#main">К содержанию</a>
   ${header}
