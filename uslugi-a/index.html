@@ -59,52 +59,51 @@
   <section class="ua-situations" id="situations">
     <div class="container">
       <div class="ua-head">
-        <p class="ua-kicker">Быстрый выбор</p>
         <p class="ua-title">Что случилось с&nbsp;машиной?</p>
         <p class="ua-sub">Выберите ситуацию&nbsp;— покажем подходящие услуги. Если сомневаетесь, позвоните: диспетчер подберёт вариант.</p>
       </div>
       <div class="ua-sit-grid" role="group" aria-label="Что случилось с машиной">
-        <button class="ua-sit" type="button" data-filter="dtp" aria-pressed="false">
+        <button class="ua-sit" type="button" data-filter="dtp" aria-pressed="false" aria-controls="katalog">
           <span class="ua-sit__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15.5V13l1.8-4.2A2 2 0 0 1 7.6 7.5h8.8a2 2 0 0 1 1.8 1.3L20 13v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 15.5Z"/><path d="M4 13h16"/><path d="M7.5 17.5v1M16.5 17.5v1"/><path d="m12 2 .3 2M15.5 3.2l-.8 1.6M8.5 3.2l.8 1.6"/></svg></span>
           <span class="ua-sit__label">После&nbsp;ДТП</span>
           <span class="ua-sit__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </button>
-        <button class="ua-sit" type="button" data-filter="kyuvet" aria-pressed="false">
+        <button class="ua-sit" type="button" data-filter="kyuvet" aria-pressed="false" aria-controls="katalog">
           <span class="ua-sit__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h20"/><path d="m5 6 4 13h6l4-13"/><path d="M12 9v5M9.5 12l2.5 2.5 2.5-2.5"/></svg></span>
           <span class="ua-sit__label">Съехала в кювет или канаву</span>
           <span class="ua-sit__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </button>
-        <button class="ua-sit" type="button" data-filter="kolesa" aria-pressed="false">
+        <button class="ua-sit" type="button" data-filter="kolesa" aria-pressed="false" aria-controls="katalog">
           <span class="ua-sit__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="12" r="6"/><circle cx="10.5" cy="12" r="2"/><path d="M10.5 6v4M6.2 15.5l2.9-1.9M14.8 15.5l-2.9-1.9"/><rect x="16.5" y="12.5" width="4.5" height="4" rx="1"/><path d="M17.8 12.5v-1.1a1.45 1.45 0 0 1 2.9 0v1.1"/></svg></span>
           <span class="ua-sit__label">Заблокированы колёса</span>
           <span class="ua-sit__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </button>
-        <button class="ua-sit" type="button" data-filter="trans" aria-pressed="false">
+        <button class="ua-sit" type="button" data-filter="trans" aria-pressed="false" aria-controls="katalog">
           <span class="ua-sit__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></span>
           <span class="ua-sit__label">Не&nbsp;едет: коробка или руль</span>
           <span class="ua-sit__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </button>
-        <button class="ua-sit" type="button" data-filter="low" aria-pressed="false">
+        <button class="ua-sit" type="button" data-filter="low" aria-pressed="false" aria-controls="katalog">
           <span class="ua-sit__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16h18"/><path d="M4 13h16l-1.7-3.4a2 2 0 0 0-1.8-1.1H7.5a2 2 0 0 0-1.8 1.1L4 13Z"/><circle cx="7.5" cy="15" r="1.2"/><circle cx="16.5" cy="15" r="1.2"/><path d="M12 3v4M10 5l2 2 2-2"/></svg></span>
           <span class="ua-sit__label">Низкая машина, бордюр или яма</span>
           <span class="ua-sit__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </button>
-        <button class="ua-sit" type="button" data-filter="moto" aria-pressed="false">
+        <button class="ua-sit" type="button" data-filter="moto" aria-pressed="false" aria-controls="katalog">
           <span class="ua-sit__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="2.8"/><circle cx="18.5" cy="16.5" r="2.8"/><path d="M8.3 16.5h4.7l3-5.5h-4l-2.2-2.5H7"/><path d="m12 10.5-2-3"/><path d="M18.5 13.2V10h2"/></svg></span>
           <span class="ua-sit__label">Мотоцикл или квадроцикл</span>
           <span class="ua-sit__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </button>
-        <button class="ua-sit" type="button" data-filter="tech" aria-pressed="false">
+        <button class="ua-sit" type="button" data-filter="tech" aria-pressed="false" aria-controls="katalog">
           <span class="ua-sit__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V8h11v8"/><path d="M14 11h4l3 3v2h-3"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/><path d="M9 17h7"/></svg></span>
           <span class="ua-sit__label">Спецтехника, сельхоз или груз</span>
           <span class="ua-sit__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </button>
-        <button class="ua-sit" type="button" data-filter="suv" aria-pressed="false">
+        <button class="ua-sit" type="button" data-filter="suv" aria-pressed="false" aria-controls="katalog">
           <span class="ua-sit__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-4l2-4.5h11l3 4.5 2 .5V16h-2"/><path d="M4 12h16"/><circle cx="8" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></svg></span>
           <span class="ua-sit__label">Кроссовер или внедорожник</span>
           <span class="ua-sit__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </button>
-        <button class="ua-sit" type="button" data-filter="far" aria-pressed="false">
+        <button class="ua-sit" type="button" data-filter="far" aria-pressed="false" aria-controls="katalog">
           <span class="ua-sit__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21 10 3M17 21 14 3"/><path d="M12 7v2M12 12v2M12 17v2"/></svg></span>
           <span class="ua-sit__label">Межгород или парковка</span>
           <span class="ua-sit__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -117,13 +116,12 @@
   <section class="ua-catalog" id="katalog">
     <div class="container">
       <div class="ua-cat-head">
-        <div>
-          <p class="ua-kicker">Каталог</p>
-          <p class="ua-title ua-title--sm" id="katalog-title">Все услуги эвакуатора</p>
-        </div>
+        <p class="ua-title ua-title--sm" id="katalog-title" tabindex="-1">Все услуги эвакуатора</p>
         <div class="ua-cat-meta">
           <p class="ua-status" id="ua-status" aria-live="polite">14 услуг</p>
-          <button class="ua-reset" type="button" id="ua-reset" hidden>Показать все</button>
+          <button class="ua-filter-chip" type="button" id="ua-filter-chip" hidden aria-label="Показать все услуги">
+            <span id="ua-filter-label"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
         </div>
       </div>
 
@@ -135,7 +133,6 @@
           </picture>
         </span>
         <span class="ua-feature__body">
-          <span class="ua-feature__kicker">Основная услуга</span>
           <h2>Эвакуатор с лебёдкой</h2>
           <span class="ua-feature__desc">Лебёдка безопасно затягивает автомобиль на&nbsp;платформу и&nbsp;вытягивает его из труднодоступного места&nbsp;— когда своим ходом машина заехать не может.</span>
           <span class="ua-link">Подробнее <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -286,7 +283,6 @@
 
   <section class="ua-help">
     <div class="container">
-      <p class="ua-kicker">Полезно знать</p>
       <p class="ua-title ua-title--sm">Как выбрать способ эвакуации</p>
       <div class="ua-help__grid">
           <div class="ua-tip">
@@ -368,12 +364,16 @@
   <script>
   (function () {
     var MAP = {"dtp":["evakuator-posle-dtp","evakuator-s-lebedkoj"],"kyuvet":["izvlechenie-iz-kyuveta"],"kolesa":["s-blokirovannymi-kolesami"],"trans":["s-nerabochej-transmissiej"],"low":["nizkij-klirens","s-bordyura-yamy"],"moto":["mototehnika"],"tech":["spetstehnika-3-5t","selhoztehnika","gruzy-do-3-5t"],"suv":["evakuator-vnedorozhnik"],"far":["mezhgorod","evakuaciya-s-parkinga"]};
+    var LABELS = {"dtp":"После ДТП","kyuvet":"Съехала в кювет или канаву","kolesa":"Заблокированы колёса","trans":"Не едет: коробка или руль","low":"Низкая машина, бордюр или яма","moto":"Мотоцикл или квадроцикл","tech":"Спецтехника, сельхоз или груз","suv":"Кроссовер или внедорожник","far":"Межгород или парковка"};
+    var TOTAL = 14;
     var tiles = Array.prototype.slice.call(document.querySelectorAll('.ua-sit'));
     var cards = Array.prototype.slice.call(document.querySelectorAll('[data-service]'));
     var groups = Array.prototype.slice.call(document.querySelectorAll('.ua-group'));
     var status = document.getElementById('ua-status');
-    var reset = document.getElementById('ua-reset');
+    var chip = document.getElementById('ua-filter-chip');
+    var chipLabel = document.getElementById('ua-filter-label');
     var katalog = document.getElementById('katalog');
+    var katalogTitle = document.getElementById('katalog-title');
     var active = null;
 
     function apply(key) {
@@ -389,16 +389,22 @@
         c.hidden = !show;
       });
       groups.forEach(function (g) {
-        var visible = Array.prototype.slice.call(g.querySelectorAll('[data-service]')).some(function (c) { return !c.hidden; });
-        g.hidden = !visible;
+        var visible = Array.prototype.slice.call(g.querySelectorAll('.ua-svc')).filter(function (c) { return !c.hidden; });
+        Array.prototype.slice.call(g.querySelectorAll('.ua-svc--wide')).forEach(function (c) { c.classList.remove('ua-svc--wide'); });
+        if (visible.length % 2 === 1) visible[visible.length - 1].classList.add('ua-svc--wide');
+        g.hidden = visible.length === 0;
       });
       if (slugs) {
-        status.textContent = 'Найдено услуг: ' + slugs.length;
-        reset.hidden = false;
+        status.textContent = 'Найдено ' + slugs.length + ' из ' + TOTAL + ' услуг';
+        chipLabel.textContent = LABELS[key] || '';
+        chip.setAttribute('aria-label', 'Сбросить фильтр: ' + (LABELS[key] || '') + '. Показать все услуги');
+        chip.hidden = false;
         katalog.setAttribute('data-filtered', '1');
       } else {
-        status.textContent = '14 услуг';
-        reset.hidden = true;
+        status.textContent = TOTAL + ' услуг';
+        chip.hidden = true;
+        chip.removeAttribute('aria-label');
+        chipLabel.textContent = '';
         katalog.removeAttribute('data-filtered');
       }
     }
@@ -411,10 +417,9 @@
         katalog.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       });
     });
-    reset.addEventListener('click', function () {
+    chip.addEventListener('click', function () {
       apply(null);
-      var first = tiles[0];
-      if (first) first.focus();
+      if (katalogTitle) katalogTitle.focus({ preventScroll: true });
     });
 
     var bar = document.getElementById('ua-callbar-bar');

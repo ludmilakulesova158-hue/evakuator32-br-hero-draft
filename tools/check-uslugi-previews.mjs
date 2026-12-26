@@ -73,8 +73,16 @@ for (const v of ['uslugi-a', 'uslugi-c']) {
   item(h.includes("getElementById('burger')"), 'mobile menu script missing');
   if (v === 'uslugi-a') {
     item((h.match(/data-filter="/g) || []).length === 9, 'expected 9 situation tiles');
+    item((h.match(/aria-controls="katalog"/g) || []).length === 9, 'tiles need aria-controls="katalog"');
     item(h.includes('data-service="evakuator-s-lebedkoj"'), 'featured service missing');
-    item(h.includes('Найдено услуг:'), 'filter status script missing');
+    item(h.includes("status.textContent = 'Найдено ' + slugs.length + ' из ' + TOTAL + ' услуг'"), 'filter status script missing');
+    item(h.includes('id="ua-filter-chip"') && h.includes('id="ua-filter-label"'), 'filter chip missing');
+    item(h.includes('katalogTitle.focus'), 'focus reset target missing');
+    item(!h.includes('ua-kicker'), 'uppercase kicker still present in A');
+    item(!h.includes('ua-feature__kicker'), 'featured kicker still present in A');
+    const cssA = fs.readFileSync(path.join(ROOT, '_astro', 'uslugi-a.css'), 'utf8');
+    item(cssA.includes('.ua-svc:last-child:nth-child(odd)'), 'odd service span rule missing');
+    item(cssA.includes('.ua-sit:last-child:nth-child(odd)'), 'odd situation span rule missing');
   } else {
     item(h.includes('id="uc-quiz"'), 'quiz missing');
     item(h.includes('"next":"ne-edet"') && h.includes('"next":"tech"') && h.includes('"next":"far"'), 'quiz steps missing');

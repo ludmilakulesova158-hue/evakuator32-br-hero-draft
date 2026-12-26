@@ -173,16 +173,6 @@
   background: #fff;
 }
 
-.ua-kicker {
-  margin: 0 0 10px;
-  color: var(--red);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  line-height: 1.3;
-  text-transform: uppercase;
-}
-
 .ua-title {
   margin: 0 0 10px;
   color: var(--ink);
@@ -292,9 +282,13 @@
 .ua-sit:focus-visible,
 .ua-svc:focus-visible,
 .ua-feature:focus-visible,
-.ua-reset:focus-visible {
+.ua-filter-chip:focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 3px;
+}
+
+.ua-title:focus {
+  outline: none;
 }
 
 .ua-sit-note {
@@ -335,8 +329,9 @@
 
 .ua-cat-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   padding-bottom: 3px;
 }
 
@@ -348,22 +343,35 @@
   white-space: nowrap;
 }
 
-.ua-reset {
-  padding: 8px 14px;
-  border: 1px solid var(--line);
+.ua-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 10px 7px 12px;
+  border: 1px solid rgba(225, 29, 46, 0.28);
   border-radius: 999px;
-  background: #fff;
+  background: #fff5f5;
   color: var(--ink);
   font: inherit;
   font-size: 13px;
   font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
   cursor: pointer;
   transition: border-color 0.16s, background 0.16s;
 }
 
-.ua-reset:hover {
-  border-color: var(--graphite-900);
-  background: var(--bg-soft);
+.ua-filter-chip:hover {
+  border-color: var(--red);
+  background: #ffecec;
+}
+
+.ua-filter-chip svg {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  color: var(--red);
 }
 
 /* Широкая карточка основной услуги */
@@ -406,15 +414,6 @@
   align-items: flex-start;
   justify-content: center;
   padding: clamp(22px, 3vw, 34px);
-}
-
-.ua-feature__kicker {
-  margin: 0 0 8px;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .ua-feature h2 {
@@ -499,6 +498,12 @@
   gap: 12px;
 }
 
+/* Нечётное число видимых карточек в группе: последняя занимает всю строку, без «дыры» справа */
+.ua-svc:last-child:nth-child(odd),
+.ua-svc.ua-svc--wide {
+  grid-column: 1 / -1;
+}
+
 .ua-svc {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 18px;
@@ -574,6 +579,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   margin-top: 22px;
+}
+
+.ua-help > .container > .ua-title {
+  margin-bottom: 0;
 }
 
 .ua-tip {
@@ -685,6 +694,10 @@
 
   .ua-sit-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ua-sit:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -969,7 +982,7 @@
   .ua-sit__arrow,
   .ua-svc__arrow,
   .ua-link svg,
-  .ua-reset {
+  .ua-filter-chip {
     transition: none;
   }
 }

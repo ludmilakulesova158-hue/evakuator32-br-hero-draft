@@ -101,6 +101,7 @@ const ICONS = {
   phone: icon('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/>'),
   check: icon('<path d="M20 6 9 17l-5-5"/>'),
   arrow: icon('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  close: icon('<path d="M6 6l12 12M18 6 6 18"/>'),
   arrowDown: icon('<path d="M12 5v14M6 13l6 6 6-6"/>'),
   arrowLeft: icon('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
   crash: icon('<path d="M4 15.5V13l1.8-4.2A2 2 0 0 1 7.6 7.5h8.8a2 2 0 0 1 1.8 1.3L20 13v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 15.5Z"/><path d="M4 13h16"/><path d="M7.5 17.5v1M16.5 17.5v1"/><path d="m12 2 .3 2M15.5 3.2l-.8 1.6M8.5 3.2l.8 1.6"/>'),
@@ -277,7 +278,7 @@ ${g.slugs.map((slug) => {
           </div>
         </div>`).join('');
 
-const situationsHtml = A_SITUATIONS.map((s) => `        <button class="ua-sit" type="button" data-filter="${s.key}" aria-pressed="false">
+const situationsHtml = A_SITUATIONS.map((s) => `        <button class="ua-sit" type="button" data-filter="${s.key}" aria-pressed="false" aria-controls="katalog">
           <span class="ua-sit__ico">${ICONS[s.icon]}</span>
           <span class="ua-sit__label">${txt(s.label)}</span>
           <span class="ua-sit__arrow">${ICONS.arrow}</span>
@@ -290,6 +291,7 @@ ${i === 1 ? `            <div class="ua-params" aria-hidden="true"><span>Мас�
           </div>`).join('\n');
 
 const filterMapJson = JSON.stringify(Object.fromEntries(A_SITUATIONS.map((s) => [s.key, s.slugs])));
+const filterLabelsJson = JSON.stringify(Object.fromEntries(A_SITUATIONS.map((s) => [s.key, txt(s.label).replace(/&nbsp;/g, '\u00a0')])));
 
 const htmlA = `${pageHead({ variantCss: 'uslugi-a.css' })}
 <body data-phone="+7 967 970 53 50">
@@ -323,7 +325,6 @@ const htmlA = `${pageHead({ variantCss: 'uslugi-a.css' })}
   <section class="ua-situations" id="situations">
     <div class="container">
       <div class="ua-head">
-        <p class="ua-kicker">Быстрый выбор</p>
         <p class="ua-title">Что случилось с&nbsp;машиной?</p>
         <p class="ua-sub">${txt('Выберите ситуацию — покажем подходящие услуги. Если сомневаетесь, позвоните: диспетчер подберёт вариант.')}</p>
       </div>
@@ -337,13 +338,12 @@ ${situationsHtml}
   <section class="ua-catalog" id="katalog">
     <div class="container">
       <div class="ua-cat-head">
-        <div>
-          <p class="ua-kicker">Каталог</p>
-          <p class="ua-title ua-title--sm" id="katalog-title">Все услуги эвакуатора</p>
-        </div>
+        <p class="ua-title ua-title--sm" id="katalog-title" tabindex="-1">Все услуги эвакуатора</p>
         <div class="ua-cat-meta">
           <p class="ua-status" id="ua-status" aria-live="polite">14 услуг</p>
-          <button class="ua-reset" type="button" id="ua-reset" hidden>Показать все</button>
+          <button class="ua-filter-chip" type="button" id="ua-filter-chip" hidden aria-label="Показать все услуги">
+            <span id="ua-filter-label"></span>${ICONS.close}
+          </button>
         </div>
       </div>
 
@@ -355,7 +355,6 @@ ${situationsHtml}
           </picture>
         </span>
         <span class="ua-feature__body">
-          <span class="ua-feature__kicker">Основная услуга</span>
           <h2>${txt(featured.title)}</h2>
           <span class="ua-feature__desc">${txt(featured.desc)}</span>
           <span class="ua-link">Подробнее ${ICONS.arrow}</span>
@@ -370,7 +369,6 @@ ${groupsHtml}
 
   <section class="ua-help">
     <div class="container">
-      <p class="ua-kicker">Полезно знать</p>
       <p class="ua-title ua-title--sm">Как выбрать способ эвакуации</p>
       <div class="ua-help__grid">
 ${tipsHtmlA}
@@ -397,12 +395,16 @@ ${footer}
   <script>
   (function () {
     var MAP = ${filterMapJson};
+    var LABELS = ${filterLabelsJson};
+    var TOTAL = 14;
     var tiles = Array.prototype.slice.call(document.querySelectorAll('.ua-sit'));
     var cards = Array.prototype.slice.call(document.querySelectorAll('[data-service]'));
     var groups = Array.prototype.slice.call(document.querySelectorAll('.ua-group'));
     var status = document.getElementById('ua-status');
-    var reset = document.getElementById('ua-reset');
+    var chip = document.getElementById('ua-filter-chip');
+    var chipLabel = document.getElementById('ua-filter-label');
     var katalog = document.getElementById('katalog');
+    var katalogTitle = document.getElementById('katalog-title');
     var active = null;
 
     function apply(key) {
@@ -418,16 +420,22 @@ ${footer}
         c.hidden = !show;
       });
       groups.forEach(function (g) {
-        var visible = Array.prototype.slice.call(g.querySelectorAll('[data-service]')).some(function (c) { return !c.hidden; });
-        g.hidden = !visible;
+        var visible = Array.prototype.slice.call(g.querySelectorAll('.ua-svc')).filter(function (c) { return !c.hidden; });
+        Array.prototype.slice.call(g.querySelectorAll('.ua-svc--wide')).forEach(function (c) { c.classList.remove('ua-svc--wide'); });
+        if (visible.length % 2 === 1) visible[visible.length - 1].classList.add('ua-svc--wide');
+        g.hidden = visible.length === 0;
       });
       if (slugs) {
-        status.textContent = 'Найдено услуг: ' + slugs.length;
-        reset.hidden = false;
+        status.textContent = 'Найдено ' + slugs.length + ' из ' + TOTAL + ' услуг';
+        chipLabel.textContent = LABELS[key] || '';
+        chip.setAttribute('aria-label', 'Сбросить фильтр: ' + (LABELS[key] || '') + '. Показать все услуги');
+        chip.hidden = false;
         katalog.setAttribute('data-filtered', '1');
       } else {
-        status.textContent = '14 услуг';
-        reset.hidden = true;
+        status.textContent = TOTAL + ' услуг';
+        chip.hidden = true;
+        chip.removeAttribute('aria-label');
+        chipLabel.textContent = '';
         katalog.removeAttribute('data-filtered');
       }
     }
@@ -440,10 +448,9 @@ ${footer}
         katalog.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       });
     });
-    reset.addEventListener('click', function () {
+    chip.addEventListener('click', function () {
       apply(null);
-      var first = tiles[0];
-      if (first) first.focus();
+      if (katalogTitle) katalogTitle.focus({ preventScroll: true });
     });
 
     var bar = document.getElementById('ua-callbar-bar');
